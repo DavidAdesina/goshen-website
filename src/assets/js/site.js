@@ -107,9 +107,9 @@
 
     var connection = navigator.connection || {};
     if ($('[data-fx]') && !connection.saveData) {
-      var me = document.currentScript || $('script[src$="site.js"]');
+      var me = document.currentScript || $('script[src*="site.js"]');
       var s = document.createElement('script');
-      s.src = me.src.replace(/site\.js(\?.*)?$/, 'effects.js');
+      s.src = me.src.replace(/site\.js(\?.*)?$/, 'effects.js$1'); // same version tag as site.js
       s.defer = true;
       document.head.appendChild(s);
     }

@@ -49,7 +49,7 @@ for (const file of pages) {
       if (/^http:/.test(ref)) say(`insecure http link: ${ref}`);
       continue;
     }
-    const [target, hash] = ref.split('#');
+    const [target, hash] = ref.replace(/\?[^#]*/, '').split('#'); // ignore ?v= version tags
     const resolved = ref.startsWith('/') ? path.join(DIST, target) : path.join(path.dirname(file), target);
     if (!fs.existsSync(resolved)) { say(`broken link or file: ${ref}`); continue; }
     if (hash && resolved.endsWith('.html')) {

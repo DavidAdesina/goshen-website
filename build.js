@@ -19,7 +19,8 @@ const { loadContent, ContentError, IMAGES } = require('./src/lib/content');
 const { processAll } = require('./src/lib/images');
 const { todayInLagos } = require('./src/lib/dates');
 const { toString } = require('./src/lib/html');
-const { layout } = require('./src/layout');
+const crypto = require('node:crypto');
+const { layout, setAssetVersion } = require('./src/layout');
 
 const home = require('./src/pages/home');
 const about = require('./src/pages/about');
@@ -107,6 +108,13 @@ async function build() {
     ...(settings.siteUrl ? { url: settings.siteUrl, logo: `${settings.siteUrl.replace(/\/$/, '')}/assets/logo-320.png` } : {}),
   };
 
+  // Styles and scripts get a version tag from their contents, so browsers never mix a new page with an old stylesheet.
+  const css = CSS_FILES.map((f) => `/* ── ${f} ── */\n${fs.readFileSync(path.join(ASSETS, 'css', f), 'utf8')}`).join('\n');
+  const scripts = ['site.js', 'effects.js'].map((f) => [f, fs.readFileSync(path.join(ASSETS, 'js', f))]);
+  const hash = crypto.createHash('sha1').update(css);
+  scripts.forEach(([, data]) => hash.update(data));
+  setAssetVersion(hash.digest('hex').slice(0, 10));
+
   // Pages: [file, page key, title, description, body]
   const pages = [
     ['index.html', 'home', settings.name, `${settings.strapline}. A Bible-believing, prayer-driven church in Osogbo, Osun State. Service times, programmes, prayer points and how to visit.`, home(data), churchLd],
@@ -129,9 +137,8 @@ async function build() {
   write('404.html', toString(layout({ page: '404', root: '/', title: 'Page not found', description: 'This page could not be found. Visit the Goshen Bible Life home page.', body: notFound(data), settings })));
 
   // Styles, scripts, fonts
-  const css = CSS_FILES.map((f) => `/* ── ${f} ── */\n${fs.readFileSync(path.join(ASSETS, 'css', f), 'utf8')}`).join('\n');
   write('assets/site.css', css);
-  for (const f of ['site.js', 'effects.js']) write(`assets/${f}`, fs.readFileSync(path.join(ASSETS, 'js', f)));
+  for (const [f, data] of scripts) write(`assets/${f}`, data);
   for (const [rel] of FONT_FILES) {
     write(`assets/fonts/${path.basename(rel)}`, fs.readFileSync(require.resolve(rel)));
   }

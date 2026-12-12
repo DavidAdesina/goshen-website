@@ -34,6 +34,11 @@ const CSP = [
   "form-action 'self' https://wa.me",
 ].join('; ');
 
+// Version tag added to the stylesheet and script addresses (set by build.js from their contents).
+// When they change, the address changes, so browsers fetch the new copy instead of an old saved one.
+let assetVersion = '';
+function setAssetVersion(v) { assetVersion = v; }
+
 function layout({ page, path = '', title, description, root = '', body, settings, ogImage, jsonLd }) {
   const s = settings;
   const fullTitle = page === 'home' ? `${s.name} | Osogbo` : `${title} | ${s.shortName}`;
@@ -63,8 +68,8 @@ ${s.siteUrl && ogImage ? html`<meta property="og:image" content="${s.siteUrl.rep
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
 <link rel="preload" href="${root}assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}assets/site.css">
-<script src="${root}assets/site.js" defer></script>
+<link rel="stylesheet" href="${root}assets/site.css${assetVersion ? `?v=${assetVersion}` : ''}">
+<script src="${root}assets/site.js${assetVersion ? `?v=${assetVersion}` : ''}" defer></script>
 ${jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`) : ''}
 </head>
 <body class="page-${page}">
@@ -145,4 +150,4 @@ ${body}
 `;
 }
 
-module.exports = { layout, NAV };
+module.exports = { layout, setAssetVersion, NAV };

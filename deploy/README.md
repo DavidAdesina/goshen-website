@@ -15,7 +15,8 @@ npm run deploy               # build, check, upload, clear CloudFront's cache
 if any check fails, or if the pages don't point at the live domain.
 
 Cache times it sets: pictures in `img/` 1 year (names change when pictures change),
-fonts 1 year, other files 1 hour, pages 5 minutes.
+fonts 1 year, other files 1 hour, pages 5 minutes. Pages link to `assets/site.css` and `assets/site.js` with a
+`?v=` tag made from their contents (build.js), so a styling change reaches browsers with the next page load.
 
 ## Security headers
 

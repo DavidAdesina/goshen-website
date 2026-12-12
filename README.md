@@ -304,7 +304,8 @@ The publish script (`deploy/deploy.mjs`) does all of this by itself:
 3. Checks the pages point at goshenbiblelifeinternational.com.
 4. Uploads the files, each with the right "keep for" time:
    - pictures and fonts: 1 year (a changed picture always gets a new file name, so old copies are never shown)
-   - other files: 1 hour
+   - other files: 1 hour (the stylesheet and scripts carry a version tag, `site.css?v=…`, that changes whenever they
+     change, so visitors never see a new page with old styling)
    - pages: 5 minutes
 5. Deletes files from the live site that are no longer in the build.
 6. Tells CloudFront to fetch fresh copies everywhere.
