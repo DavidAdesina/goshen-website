@@ -106,6 +106,23 @@ function loadContent() {
   const gallery = readYaml('gallery.yml') || [];
   gallery.forEach((g) => checkImage(path.join(CONTENT, 'gallery.yml'), g.image));
 
+  // Faith in Action (youth and community initiative) on the Ministries page. Optional: leave the
+  // file out, or set `show: false`, and the section disappears.
+  const communityFile = path.join(CONTENT, 'community.yml');
+  let community = fs.existsSync(communityFile) ? readYaml('community.yml') : null;
+  if (community && community.show === false) community = null;
+  if (community) {
+    need(communityFile, community, ['title', 'lead', 'intro']);
+    (community.festival?.groups || []).forEach((g) => {
+      need(communityFile, g, ['title']);
+      (g.photos || []).forEach((p) => {
+        need(communityFile, p, ['image', 'alt']);
+        checkImage(communityFile, p.image);
+      });
+    });
+    (community.focus || []).forEach((f) => need(communityFile, f, ['title', 'text']));
+  }
+
   const events = markdownFiles('events').map((e) => {
     need(e.file, e.data, ['title', 'flyer', 'summary']);
     checkDate(e.file, e.data.start, 'start');
@@ -141,7 +158,7 @@ function loadContent() {
   if (problems.length) {
     throw new ContentError(`Content needs fixing before the site can be built:\n${problems.join('\n')}`);
   }
-  return { settings, about, programmes, ministries, gallery, events, prayers, sermons };
+  return { settings, about, programmes, ministries, gallery, community, events, prayers, sermons };
 }
 
 /** Split a block of text into paragraphs (blank line between paragraphs). */

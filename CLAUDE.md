@@ -7,7 +7,7 @@ Read README.md (how everything works) before larger changes. MAINTENANCE.md is t
 ## How the site works
 - Plain Node static generator, no framework. `npm run build` → `dist/`. `npm test` = build + checks (links, images, headings, ids, alt text, CSP). Must end "All N pages passed".
 - Content lives in `content/` (YAML + markdown). Templates in `src/`. Most requests from the Pastor are content edits, not template changes.
-- Settings: `content/settings.yml`. Events: `content/events/*.md` (see its README). Prayer sets: `content/prayers/*.md`. Sermons: `content/sermons/`. Services: `content/programmes.yml`. Gallery: `content/gallery.yml`. Images: `content/images/...` (build converts to hashed WebP).
+- Settings: `content/settings.yml`. Events: `content/events/*.md` (see its README). Prayer sets: `content/prayers/*.md`. Sermons: `content/sermons/`. Services: `content/programmes.yml`. Gallery: `content/gallery.yml`. Faith in Action (the Pastor's youth and community initiative, end of the Ministries page): `content/community.yml`, photos in `content/images/community/`. Images: `content/images/...` (build converts to hashed WebP).
 - Events move to "Past" automatically by end date (Lagos time). Dates are "YYYY-MM-DD" in quotes; times like "09:30" in quotes.
 - Strict Content Security Policy: no inline styles or scripts, no third-party scripts, embeds, trackers or fonts. Keep it that way.
 - Empty social links (e.g. `facebook: ""`) hide their buttons. Don't add a social link unless the church gives an official page address.

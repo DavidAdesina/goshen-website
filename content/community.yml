@@ -1,0 +1,91 @@
+# ─────────────────────────────────────────────────────────────
+#  FAITH IN ACTION: our youth and community initiative.
+#  Shown at the end of the Ministries page (ministries.html#faith-in-action),
+#  with a button to it at the top of that page and a link from the Youth Ministry.
+#
+#  The words are the Pastor's own, shortened. Keep `aims` worded as aims
+#  ("what we hope to build"), not as programmes that are already running.
+#
+#  Photos live in content/images/community/. Each photo needs `image` and `alt`
+#  (a short description of what the picture shows, read out to blind visitors and
+#  shown when the picture is enlarged). Photos are shown in groups of up to three.
+#
+#  To hide the whole section without deleting anything, change `show: true` to `show: false`.
+# ─────────────────────────────────────────────────────────────
+
+show: true
+label: Youth and community initiative
+title: Faith in Action
+
+# Ministries (by their id in ministries.yml) that show a link down to this section.
+linkFrom: [youth]
+linkText: See our youth and community initiative
+lead: Building stronger communities, empowering lives and demonstrating the love of Christ beyond the walls of the church.
+
+intro: |
+  Pastor Adams Alabi-Araoye, Founder and Senior Pastor, believes that the responsibility of the Church extends beyond preaching the Gospel to making a meaningful and positive difference in the lives of people in the wider community.
+
+  His passion for community development, social inclusion and the welfare of vulnerable people reflects his commitment to practical Christianity and the teachings of Jesus Christ.
+
+# The big number in the gold-edged box beside the introduction.
+highlight:
+  number: 25+
+  text: years of professional experience supporting vulnerable adults, people experiencing homelessness, people with mental health challenges and those affected by substance misuse.
+
+festival:
+  title: Strong for Change Health and Wellbeing Festival
+  body: |
+    Pastor Adams took part in the Strong for Change Health and Wellbeing Festival, associated with The Burford Centre, joining supervised fitness activities alongside other members of the community.
+
+    He believes that community engagement builds relationships, breaks down social barriers and reaches people who may otherwise feel isolated or excluded.
+  groups:
+    - title: Community fitness and active living
+      caption: Taking part in supervised strength training, promoting community inclusion, active living and personal wellbeing.
+      photos:
+        - image: community/strong-for-change-squat-1.jpg
+          alt: Pastor Adams smiling at the squat rack, with a coach standing behind him
+        - image: community/strong-for-change-squat-2.jpg
+          alt: Pastor Adams lowering into a squat as a coach supervises from behind
+        - image: community/strong-for-change-squat-3.jpg
+          alt: Pastor Adams in a deep squat, guided by the coach
+    - title: Leading by example
+      caption: Showing the value of community participation, personal determination and making the most of opportunities for health and wellbeing.
+      photos:
+        - image: community/strong-for-change-bench-1.jpg
+          alt: Pastor Adams on the bench press while a coach holds the bar
+        - image: community/strong-for-change-bench-2.jpg
+          alt: Pastor Adams on the bench press with the coach beside him
+        - image: community/strong-for-change-bench-3.jpg
+          alt: The coach guiding the bar as Pastor Adams lifts on the bench press
+
+# Three cards. `icon` picks a drawing (the same names as in ministries.yml, plus heart).
+focus:
+  - icon: youth
+    title: Empowering young people
+    text: Young people are the future of both the Church and society. Through mentorship, spiritual guidance and positive community engagement, Pastor Adams encourages them to discover their potential, develop leadership skills, embrace discipline and make responsible life choices, so that they grow into confident agents of change in their communities.
+  - icon: welfare
+    title: Supporting vulnerable adults
+    text: Promoting the dignity, independence and wellbeing of vulnerable adults, whatever their beliefs, culture or circumstances. That means reducing loneliness, helping people find the right care and support, and restoring hope, confidence and a sense of belonging.
+  - icon: heart
+    title: Health, fitness and wellbeing
+    text: Engaging with the wider community through activities that promote healthy living, physical fitness and social interaction, and encouraging people of different ages and abilities to find the right ways to stay active.
+
+beyond:
+  title: Taking the Church beyond its walls
+  body: |
+    We believe the Church must remain relevant and accessible to the community it serves. Under the leadership of Pastor Adams, our vision is to build meaningful relationships with community organisations, healthcare professionals, voluntary organisations, youth groups and others who share our commitment to improving lives.
+  aimsIntro: "Our aims include:"
+  aims:
+    - Health and wellbeing awareness programmes
+    - Youth development and mentorship
+    - Community outreach and evangelism
+    - Support for widows, elderly people and vulnerable families
+    - Educational and personal development programmes
+    - Partnerships with community-based organisations
+
+scripture:
+  text: Let us not love in word, neither in tongue; but in deed and in truth.
+  ref: 1 John 3:18 (KJV)
+
+closing: For Pastor Adams, Christianity is not simply a message to be preached but a life to be demonstrated through compassion, service, generosity and genuine concern for others.
+mission: Our mission is not only to win souls for Christ but also to touch lives, restore hope and build stronger communities.

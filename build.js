@@ -81,7 +81,7 @@ async function brandImages() {
 async function build() {
   const started = Date.now();
   const content = loadContent();
-  const { settings, events, prayers, sermons, gallery, about: aboutData } = content;
+  const { settings, events, prayers, sermons, gallery, community, about: aboutData } = content;
 
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
@@ -89,6 +89,7 @@ async function build() {
   // Pictures
   await processAll([
     ...events.map((e) => e.flyer), ...gallery.map((g) => g.image), ...sermons.map((s) => s.image),
+    ...(community?.festival?.groups || []).flatMap((g) => (g.photos || []).map((p) => p.image)),
     aboutData.founder.photo, settings.yearTheme?.image, settings.homeStyle === 'photo' && settings.homePhoto, settings.registration?.certificate, 'resources/partnership-invitation.png',
   ], DIST);
   await brandImages();
@@ -110,7 +111,7 @@ async function build() {
   const pages = [
     ['index.html', 'home', settings.name, `${settings.strapline}. A Bible-believing, prayer-driven church in Osogbo, Osun State. Service times, programmes, prayer points and how to visit.`, home(data), churchLd],
     ['about.html', 'about', 'About us', 'The story, vision, mission, values and beliefs of Goshen Bible Life International Gospel Ministry, Osogbo, and its founder.', about(data)],
-    ['ministries.html', 'ministries', 'Ministries', 'Prayer, women, men, youth, children, family, outreach, worship and welfare ministries at Goshen Bible Life, Osogbo.', ministries(data)],
+    ['ministries.html', 'ministries', 'Ministries', `Prayer, women, men, youth, children, family, outreach, worship and welfare ministries at Goshen Bible Life, Osogbo${community ? `, and ${community.title}, our youth and community initiative` : ''}.`, ministries(data)],
     ['programmes.html', 'programmes', 'Programmes and events', 'Weekly services, vigils, Bible study and special programmes at Goshen Bible Life, Osogbo.', programmes(data)],
     ['word-and-prayer.html', 'word', 'Word and prayer', 'Prayer points, messages and prayer requests from Goshen Bible Life International Gospel Ministry.', libraryPage(data)],
     ['give.html', 'give', 'Give and partner', 'Partner with Goshen Bible Life International Gospel Ministry by bank transfer.', give(data)],

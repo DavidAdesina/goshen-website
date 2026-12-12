@@ -91,6 +91,7 @@ content/          ← EVERYTHING THE CHURCH SAYS. Edit these to change the site.
   settings.yml        name, address, phone, WhatsApp, email, bank details, year theme
   programmes.yml      weekly and monthly services
   ministries.yml      the ministries page
+  community.yml       "Faith in Action", the youth and community initiative (end of the ministries page)
   about.yml           the about page
   gallery.yml         gallery pictures and captions
   events/             one file per event (see events/README.md)
@@ -231,6 +232,7 @@ Almost every change is a small edit to one file in `content/`.
 | Add prayer points | Copy a file in `content/prayers/` and change the title, date, scriptures, declaration and numbered points |
 | Add a sermon | Copy the file in `content/sermons/` |
 | Add a gallery picture | Put the picture in `content/images/gallery/` and add two lines to `content/gallery.yml` |
+| Change "Faith in Action" (the youth and community initiative on the Ministries page) | `content/community.yml`. Its photos are in `content/images/community/`, and each one needs an `alt:` line saying what it shows. Set `show: false` to hide the whole section. |
 | Remove something | Delete its file (and its picture, if no longer used) |
 
 **Events look after themselves:** they move from "Coming up" to "Past programmes" on their own once their end date has
