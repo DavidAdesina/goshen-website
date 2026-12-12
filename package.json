@@ -1,0 +1,25 @@
+{
+  "name": "goshen-bible-life-website",
+  "version": "0.1.0",
+  "description": "Website for Goshen Bible Life International Gospel Ministry, Osogbo",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node tools/serve.js",
+    "test": "node build.js && node tools/check.js",
+    "deploy": "node deploy/deploy.mjs"
+  },
+  "author": "Watling Web & Tech",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/figtree": "^5.0.19",
+    "@fontsource/fraunces": "^5.0.21",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

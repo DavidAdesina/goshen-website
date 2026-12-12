@@ -1,0 +1,93 @@
+# ─────────────────────────────────────────────────────────────
+#  ABOUT THE CHURCH: words from the Pastor's church profile.
+#  Paragraphs are separated by a blank line inside each | block.
+# ─────────────────────────────────────────────────────────────
+
+welcome:
+  title: Welcome to Goshen, a place of divine encounter
+  body: |
+    It is with great joy that I welcome you to Goshen Bible Life International Gospel Ministry.
+
+    We are a family of believers united by our love for Jesus Christ, our commitment to the Word of God and our belief in the power of prayer.
+
+    At Goshen, we believe that every individual has a divine purpose and that no situation is beyond the transforming power of God. Whatever your background, circumstances or challenges, there is a place for you in our church family.
+
+    Our doors are open to individuals and families seeking salvation, spiritual growth, restoration, encouragement and a deeper relationship with God. I personally invite you to worship with us as we journey together in faith.
+
+    May the God of Goshen distinguish you, preserve your household and establish your destiny in Jesus' name. God bless you.
+
+focus:
+  body: |
+    Goshen Bible Life International Gospel Ministry is a Bible-believing, Christ-centred, prayer-driven and Holy Spirit-led ministry committed to the undiluted Word of God and the teachings of the apostles.
+
+    We believe in the transforming power of prayer, the authority of the Holy Scriptures, salvation through Jesus Christ, holiness, righteousness and the manifestation of the power of the Holy Spirit.
+
+    We are committed to raising spiritually mature Christians who understand their identity in Christ, fulfil their divine purpose and bring positive change to their families, communities and society.
+  highlight: At Goshen, prayer is not merely a church activity; it is a way of life.
+  scripture:
+    text: And they continued stedfastly in the apostles' doctrine and fellowship, and in breaking of bread, and in prayers.
+    ref: Acts 2:42 (KJV)
+
+history:
+  body: |
+    Goshen Bible Life International Gospel Ministry was founded by Pastor Adams Alabi-Araoye.
+
+    The vision was birthed during the COVID-19 pandemic, a time of uncertainty, fear and unprecedented difficulty across the world. In that season, God laid upon the heart of Pastor Adams Alabi-Araoye a divine instruction to establish a church within the community of Abiola Oloke Estate, Hallelujah Area, Osogbo.
+
+    The vision was to build a spiritual home where individuals and families could encounter God, experience the power of prayer, receive sound Bible teaching and discover their divine purpose.
+
+    What began as a divine instruction has grown into a ministry committed to spreading the Gospel of Jesus Christ, nurturing believers, strengthening families, empowering young people and serving the community.
+  nameMeaning: The name Goshen recalls the land where God preserved, provided for, protected and set apart His people.
+  scriptures:
+    - text: And I will sever in that day the land of Goshen, in which my people dwell.
+      ref: Exodus 8:22 (KJV)
+    - text: But against any of the children of Israel shall not a dog move his tongue, against man or beast, that ye may know how that the LORD doth put a difference between the Egyptians and Israel.
+      ref: Exodus 11:7 (KJV)
+
+vision: To raise a generation of spiritually empowered, prayerful, righteous and purpose-driven believers who will demonstrate the character of Jesus Christ, fulfil their divine destinies and positively influence their generation.
+
+mission:
+  - Preach the undiluted Gospel of Jesus Christ.
+  - Establish believers in prayer and sound biblical doctrine.
+  - Promote apostolic teaching and Christian discipleship.
+  - Lead souls to salvation through Jesus Christ.
+  - Equip young people for spiritual and personal development.
+  - Restore hope to individuals and families.
+  - Promote holiness, righteousness and godly living.
+  - Demonstrate the love of Christ through community outreach.
+  - Raise Christian leaders who will influence their generation.
+  - Reach nations with the Gospel through physical and digital evangelism.
+
+values:
+  - { name: Prayer and spiritual warfare, ref: Ephesians 6:18 }
+  - { name: Authority of the Word of God, ref: 2 Timothy 3:16–17 }
+  - { name: Holiness and righteousness, ref: Hebrews 12:14 }
+  - { name: Faith in Jesus Christ, ref: Hebrews 11:6 }
+  - { name: Love and compassion, ref: John 13:34–35 }
+  - { name: Integrity and accountability, ref: Proverbs 11:3 }
+  - { name: Christian unity and fellowship, ref: Psalm 133:1 }
+  - { name: Evangelism and soul-winning, ref: Matthew 28:19–20 }
+  - { name: Service to humanity, ref: Galatians 5:13 }
+  - { name: Spiritual growth and discipleship, ref: Colossians 2:6–7 }
+
+beliefs:
+  - { name: The Holy Bible, text: The Bible is the inspired Word of God and the final authority for Christian faith and conduct. }
+  - { name: The Trinity, text: "There is one God, eternally existing as God the Father, God the Son and God the Holy Spirit." }
+  - { name: Jesus Christ, text: "Jesus Christ is the Son of God, our Lord, Saviour and Redeemer." }
+  - { name: Salvation, text: Salvation is received by grace through faith in Jesus Christ. }
+  - { name: The Holy Spirit, text: "We believe in the baptism, gifts and fruit of the Holy Spirit." }
+  - { name: Prayer, text: We believe in the power of fervent and effectual prayer. }
+  - { name: Divine healing, text: We believe in God's power to heal and restore. }
+  - { name: Deliverance, text: We believe in the authority of Jesus Christ over the powers of darkness. }
+  - { name: Holiness, text: We believe in living a life that is pleasing and acceptable to God. }
+  - { name: Baptism and Communion, text: We observe water baptism and Holy Communion as biblical ordinances. }
+  - { name: The Second Coming, text: We believe in the return of our Lord Jesus Christ and eternal life. }
+
+founder:
+  photo: people/pastor-adams-alabi-araoye.jpg
+  body: |
+    Pastor Adams Alabi-Araoye is the Founder and Senior Pastor of Goshen Bible Life International Gospel Ministry.
+
+    He is passionate about prayer, Bible teaching, evangelism, family restoration, youth empowerment and the spiritual growth of believers.
+
+    His vision is to raise Christians who are spiritually grounded, rooted in the Word of God and equipped to overcome the challenges of life through faith and prayer, and to see the church become a centre of revival, restoration, Christian education and community transformation.

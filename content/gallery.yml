@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────────────────────
+#  GALLERY: pictures that are not tied to a single event.
+#  Event flyers live with their events (content/events) so no picture appears twice.
+#  `image` is a path inside content/images.
+#  `focus` is optional: left / centre / right / top. Tiles are cut to the same shape,
+#  so this picks which part of a wide picture shows (the full picture opens when tapped).
+# ─────────────────────────────────────────────────────────────
+
+- image: gallery/thanksgiving-service-2026.jpg
+  caption: Thanksgiving Service, December 2026
+
+- image: gallery/merry-christmas-message.jpg
+  caption: A Christmas message from Pastor Adams Alabi-Araoye
+
+- image: gallery/merry-christmas-greeting.jpg
+  caption: Merry Christmas from the Goshen family
+  focus: left
+
+- image: gallery/easter-sunday-greeting.jpg
+  caption: Happy Easter Sunday
+
+- image: gallery/birthday-senior-pastor-suit.png
+  caption: Celebrating our Senior Pastor's birthday, 14 July

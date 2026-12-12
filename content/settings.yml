@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────
+#  CHURCH SETTINGS: the facts used all over the website.
+#  Change something here once and every page updates on the next build.
+#  Lines marked "TO CONFIRM" are our best reading of the flyers.
+# ─────────────────────────────────────────────────────────────
+
+name: Goshen Bible Life International Gospel Ministry
+shortName: Goshen Bible Life
+strapline: A Place of Prayer, Purpose and Divine Encounter
+motto: Winning Souls, Building Disciples, Transforming Lives
+
+# Full web address once the domain is live (used for link previews on WhatsApp/Facebook).
+siteUrl: https://goshenbiblelifeinternational.com   # live domain (bought by the Pastor on GoDaddy, Dec 2026)
+
+pastor:
+  name: Pastor Adams Alabi-Araoye
+  title: Founder and Senior Pastor
+
+address:
+  lines:
+    - End of Alani Oloke Close
+    - Abiola Oloke Estate, Hallelujah Area
+    - Osogbo, Osun State, Nigeria
+  # The church's own Google Maps pin, sent by the Pastor 9 Dec 2026 (the earlier area search was wrong).
+  mapsUrl: https://maps.app.goo.gl/SRCg5wSjqSHTJ1xa7
+
+contact:
+  phone: "0705 900 5980"            # on 3 flyers
+  phoneIntl: "+2347059005980"
+  phone2: "0702 547 2939"           # on 2 flyers
+  phone2Intl: "+2347025472939"
+  whatsapp: "2347059005980"         # TO CONFIRM which number is on WhatsApp (digits only, no +)
+  email: goshenbiblelife@gmail.com
+
+# Official registration (from the CAC Certificate of Incorporation the Pastor sent, 9 Dec 2026).
+# The tax number on the certificate is deliberately NOT published.
+registration:
+  body: Corporate Affairs Commission (CAC), Nigeria
+  type: Incorporated Trustees
+  number: "9056539"
+  date: 9 December 2025
+  certificate: about/cac-certificate.jpg   # website copy: tax number covered, watermarked
+  verifyUrl: https://search.cac.gov.ng/
+
+# Leave a link empty ("") to hide that button.
+social:
+  facebook: "https://www.facebook.com/search/top?q=Goshen%20Bible%20Life%20International%20Gospel%20Ministry"
+  youtube: ""
+  instagram: ""
+
+giving:
+  accountName: Goshen Bible Life International Gospel Ministry
+  bank: First Bank Nigeria Plc
+  accountNumber: "2048207618"
+
+# The church's word for the year. Shown on the home page.
+yearTheme:
+  year: 2026
+  title: The Year of Divine Enlargement and Unstoppable Testimonies
+  scriptures: [Isaiah 54:2–3, Psalm 126:1–3]
+  image: resources/year-2026-divine-enlargement.jpg
+
+# Look of the home page banner:
+#   photo    = worship photo with a royal blue and purple panel (current)
+#   classic  = the first draft's dusk scene (deep blue, gold light)
+#   bright   = daytime sky, sun, bunting, confetti
+homeStyle: photo
+homePhoto: home/worship-service.jpg
+homePhotoAlt: Pastor Adams Alabi-Araoye preaching as the congregation worships
+
+# Shown in a thin strip at the bottom of every page while this is a draft. Set to false to remove.
+draftNotice: false

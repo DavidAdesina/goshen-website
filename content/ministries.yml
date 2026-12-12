@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────
+#  MINISTRIES: one entry per ministry, shown on the Ministries page.
+#  `id` becomes the page anchor (ministries.html#youth). Keep it short, lowercase, no spaces.
+#  `icon` picks a drawing from src/icons.js (prayer, women, men, children, youth,
+#  family, outreach, worship, welfare).
+#  `points` is an optional bullet list.
+# ─────────────────────────────────────────────────────────────
+
+- id: prayer
+  icon: prayer
+  name: Prayer and Deliverance Ministry
+  about: Dedicated to intercessory prayer, spiritual warfare, deliverance, revival and restoration through the authority of Jesus Christ.
+  scripture: Luke 10:19
+
+- id: women
+  icon: women
+  name: Deborah Women's Ministry
+  about: Raising prayerful, faithful and spiritually empowered women who influence their homes, church and society. Through the Deborah Hour prayer programme, women stand in the gap for their families, children and communities.
+  scripture: Judges 4:4–5
+
+- id: men
+  icon: men
+  name: Men's Ministry
+  about: Raising responsible, godly and spiritually mature men who provide Christian leadership in their homes, workplaces and communities.
+  scripture: 1 Corinthians 16:13–14
+
+- id: youth
+  icon: youth
+  name: Youth Ministry
+  about: Young people are not only the leaders of tomorrow; they are instruments in God's hands today. We mentor, teach and train young people to study the Bible, build a strong prayer life and a personal relationship with Jesus Christ.
+  scripture: 1 Timothy 4:12
+  points:
+    - Bible study and Scripture memorisation
+    - Prayer and spiritual development
+    - Christian leadership training
+    - Educational and career guidance
+    - Mentoring and personal development
+    - Relationship and life skills
+    - Talent discovery and development
+    - Youth evangelism and community service
+    - Bible quizzes, debates and workshops
+    - Overcoming peer pressure
+
+- id: children
+  icon: children
+  name: Children's Ministry
+  about: Introducing children to Jesus Christ through age-appropriate Bible teaching, prayer, Christian songs and interactive learning.
+  scripture: Proverbs 22:6
+
+- id: family
+  icon: family
+  name: Family Life Ministry
+  about: Building Christ-centred homes, strengthening marriages and supporting parents. Our interactive family talks give families space to discuss the practical issues that affect their spiritual, emotional and social wellbeing.
+  scripture: Joshua 24:15
+
+- id: outreach
+  icon: outreach
+  name: Evangelism and Outreach Ministry
+  about: Fulfilling the Great Commission through community evangelism, personal witnessing, outreach programmes and digital evangelism, including our City Awareness Campaign for a brighter Osogbo.
+  scripture: Mark 16:15
+
+- id: worship
+  icon: worship
+  name: Praise and Worship Ministry
+  about: Leading the congregation into the presence of God through spiritual songs, praise, worship and thanksgiving.
+  scripture: Psalm 100:2
+
+- id: welfare
+  icon: welfare
+  name: Welfare and Community Support Ministry
+  about: Showing the love of Jesus Christ through practical support for widows, elderly people, disadvantaged families and vulnerable members of the community, including our Feeding the Widows programme.
+  scripture: James 1:27
+  points:
+    - Feeding and supporting widows
+    - Supporting vulnerable and disadvantaged families
+    - Caring for elderly people
+    - Youth mentoring and educational support
+    - Health awareness programmes
+    - Spiritual encouragement and pastoral support

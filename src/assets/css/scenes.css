@@ -1,0 +1,83 @@
+/*
+  Motion for the illustrated scenes (drawings are in src/scenes.js).
+  Only transform and opacity are animated, which phones can do cheaply.
+  JavaScript adds .is-paused when a scene is off screen, so nothing runs that nobody can see.
+  Everything stops for visitors who ask their device for less motion.
+*/
+
+.hero.is-paused *, .hero.is-paused { animation-play-state: paused !important; }
+
+/* Shared */
+.rays { animation: spin 160s linear infinite; }
+.sun > circle:last-child { animation: breathe 6s ease-in-out infinite; }
+.layer { will-change: transform; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { transform: scale(1.06); } }
+
+/* Home: doves crossing the sunrise, a lit church window */
+.dove { animation: fly 26s linear infinite; }
+.dove--1 { animation-delay: -2s; }
+.dove--2 { animation-delay: -11s; animation-duration: 31s; }
+.dove--3 { animation-delay: -19s; animation-duration: 23s; }
+.dove-wing { transform-box: fill-box; transform-origin: 30% 100%; animation: flap .7s ease-in-out infinite alternate; }
+@keyframes fly {
+  0% { transform: translate(-120px, 260px) scale(.7); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate(720px, 150px) scale(.9); }
+  92% { opacity: 1; }
+  100% { transform: translate(1560px, 70px) scale(.7); opacity: 0; }
+}
+@keyframes flap { to { transform: scaleY(-.5); } }
+.church .window { animation: flicker 3.2s ease-in-out infinite; }
+@keyframes flicker { 50% { opacity: .55; } }
+
+/* Bright home: rays, drifting clouds, bunting swaying in the breeze */
+.rays--bright path:nth-child(odd) { fill: #ffffff; opacity: .5; }
+.rays--bright path:nth-child(even) { fill: #ffe680; opacity: .45; }
+.cloud { animation: drift 60s ease-in-out infinite alternate; }
+.cloud--2 { animation-duration: 80s; animation-direction: alternate-reverse; }
+.cloud--3 { animation-duration: 50s; }
+@keyframes drift { to { translate: 90px 0; } }
+.flag { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 2.6s ease-in-out infinite alternate; }
+.flag--2 { animation-delay: -.7s; } .flag--3 { animation-delay: -1.3s; } .flag--4 { animation-delay: -1.9s; }
+@keyframes flutter { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* Hero entrance: the scene rises gently on first view */
+.hero__scene svg { animation: scene-in 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes scene-in { from { opacity: 0; transform: scale(1.08); } }
+
+/* About: light running along the river */
+.river-glint { stroke-dasharray: .05 .35; animation: glint 7s linear infinite; opacity: .8; }
+@keyframes glint { to { stroke-dashoffset: -1.6; } }
+
+/* Ministries: adire rings turning at different speeds */
+.ring--1 { animation: spin 70s linear infinite; }
+.ring--2 { animation: spin 45s linear infinite reverse; }
+.ring--3 { animation: spin 30s linear infinite; }
+.orbit { animation: spin 60s linear infinite reverse; }
+
+/* Programmes: aso-oke strips weave in, the talking drum keeps time */
+.strip { transform-box: fill-box; transform-origin: 0 50%; animation: weave-in 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+.strip--2 { animation-delay: .1s; } .strip--3 { animation-delay: .2s; } .strip--4 { animation-delay: .3s; }
+.strip--5 { animation-delay: .4s; } .strip--6 { animation-delay: .5s; } .strip--7 { animation-delay: .6s; }
+@keyframes weave-in { from { transform: scaleX(0); } }
+.pulse { animation: pulse 2.4s ease-out infinite; }
+.pulse--2 { animation-delay: 1.2s; }
+@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.3); opacity: 0; } }
+
+/* Word & Prayer: stars and the vigil fire */
+.stars--2 { animation: twinkle 3s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .25; } }
+.fire-glow { transform-box: fill-box; transform-origin: 50% 100%; animation: glow 2.6s ease-in-out infinite alternate; }
+@keyframes glow { to { transform: scaleY(1.12); opacity: .8; } }
+
+/* Give: the palm tree grows */
+.draw { stroke-dasharray: 1; animation: draw 2.4s cubic-bezier(.4, 0, .2, 1) both; }
+.leaf { animation-delay: 1.4s; animation-duration: 1.8s; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* Contact: the pin drops onto the map */
+.pin { animation: drop 1.1s cubic-bezier(.3, 1.5, .5, 1) .3s both; }
+@keyframes drop { from { transform: translateY(-420px); opacity: 0; } }
+.road { animation: march 18s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -440; } }

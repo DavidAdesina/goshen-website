@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+#  WEEKLY PROGRAMMES: all times are Nigerian time (WAT, UTC+1).
+#  `start` is the start time in 24-hour form (used for the "next service" countdown).
+#  `ukTime` is optional; add it for online meetings people join from the UK.
+#  Nigeria has no summer time, so UK time is 1 hour earlier in winter
+#  (GMT) and the same in summer (BST).
+# ─────────────────────────────────────────────────────────────
+
+weekly:
+  - day: Sunday
+    start: "09:30"
+    name: Sunday Celebration Service
+    time: 9:30am – 12 noon
+    about: Praise, worship, prayer, testimonies and Bible teaching.
+    where: At the church
+
+  - day: Tuesday
+    start: "20:00"
+    name: Bible Study
+    time: 8:00pm
+    ukTime: 7:00pm UK (winter) / 8:00pm UK (summer)
+    about: Interactive Bible study and discipleship.
+    where: Online on Zoom. Message us on WhatsApp for the link.
+
+  - day: Thursday
+    start: "09:00"
+    name: Deborah Hour
+    time: 9:00am – 10:00am
+    about: Intercessory prayer for individuals, families and communities.
+    where: At the church
+
+  - day: Friday
+    start: "23:00"
+    name: Power Night Vigil
+    time: 11:00pm – 1:00am
+    about: Prevailing prayer, spiritual warfare and divine restoration.
+    where: At the church
+
+monthly:
+  - when: Every third Sunday
+    name: Family Life Interactive Session
+    about: Bible principles for building strong Christian homes, with open discussion.

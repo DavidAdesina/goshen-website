@@ -1,0 +1,152 @@
+/**
+ * Reads everything in /content and checks it.
+ *
+ * If a content file has a mistake (a missing title, a badly written date, a picture
+ * that doesn't exist), the build stops with a plain-English message naming the file,
+ * instead of publishing a broken page.
+ */
+
+const fs = require('node:fs');
+const path = require('node:path');
+const yaml = require('js-yaml');
+const matter = require('gray-matter');
+const { marked } = require('marked');
+const { escapeHtml } = require('./html');
+const { isValidDate } = require('./dates');
+
+const CONTENT = path.join(__dirname, '..', '..', 'content');
+const IMAGES = path.join(CONTENT, 'images');
+
+// Markdown: content is written by the church, but we still refuse raw HTML inside it,
+// so a pasted <script> or <iframe> shows as text instead of running.
+marked.use({
+  gfm: true,
+  renderer: {
+    html(token) {
+      return escapeHtml(token.text ?? token.raw ?? '');
+    },
+  },
+});
+
+const matterOptions = { engines: { yaml: (s) => yaml.load(s) } };
+
+class ContentError extends Error {}
+
+function problem(file, message) {
+  return `  • ${path.relative(CONTENT, file)}: ${message}`;
+}
+
+function readYaml(name) {
+  const file = path.join(CONTENT, name);
+  try {
+    return yaml.load(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    throw new ContentError(problem(file, `could not be read (${err.message.split('\n')[0]})`));
+  }
+}
+
+function markdownFiles(folder) {
+  const dir = path.join(CONTENT, folder);
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
+    .sort()
+    .map((f) => {
+      const file = path.join(dir, f);
+      const { data, content } = matter(fs.readFileSync(file, 'utf8'), matterOptions);
+      return { file, slug: f.replace(/\.md$/, ''), data: data || {}, body: content.trim() };
+    });
+}
+
+function imageExists(rel) {
+  return typeof rel === 'string' && fs.existsSync(path.join(IMAGES, rel));
+}
+
+/** Load and validate all content. Returns one object the page templates read from. */
+function loadContent() {
+  const problems = [];
+  const need = (file, obj, fields) => {
+    for (const f of fields) {
+      if (obj[f] === undefined || obj[f] === null || obj[f] === '') problems.push(problem(file, `"${f}" is missing`));
+    }
+  };
+  const checkImage = (file, rel, label = 'picture') => {
+    if (rel && !imageExists(rel)) problems.push(problem(file, `${label} "${rel}" not found in content/images`));
+  };
+  const checkDate = (file, value, label) => {
+    if (value !== undefined && !isValidDate(value)) problems.push(problem(file, `${label} "${value}" must look like 2026-05-22`));
+  };
+
+  const settings = readYaml('settings.yml');
+  const settingsFile = path.join(CONTENT, 'settings.yml');
+  need(settingsFile, settings, ['name', 'shortName', 'strapline', 'motto', 'pastor', 'address', 'contact', 'giving']);
+  if (settings.contact && !/^\d{10,15}$/.test(String(settings.contact.whatsapp || ''))) {
+    problems.push(problem(settingsFile, 'contact.whatsapp must be digits only, with the country code (e.g. 2347059005980)'));
+  }
+  checkImage(settingsFile, settings.yearTheme?.image, 'yearTheme.image');
+  if (settings.homeStyle && !['photo', 'classic', 'bright'].includes(settings.homeStyle)) {
+    problems.push(problem(settingsFile, 'homeStyle must be "photo", "classic" or "bright"'));
+  }
+  if (settings.homeStyle === 'photo') {
+    if (!settings.homePhoto) problems.push(problem(settingsFile, 'homeStyle is "photo" but homePhoto is missing'));
+    checkImage(settingsFile, settings.homePhoto, 'homePhoto');
+  }
+
+  const about = readYaml('about.yml');
+  checkImage(path.join(CONTENT, 'about.yml'), about.founder?.photo, 'founder.photo');
+  const programmes = readYaml('programmes.yml');
+  const ministries = readYaml('ministries.yml');
+  const ministriesFile = path.join(CONTENT, 'ministries.yml');
+  const ids = new Set();
+  (ministries || []).forEach((m, i) => {
+    need(ministriesFile, m, ['id', 'name', 'about']);
+    if (ids.has(m.id)) problems.push(problem(ministriesFile, `ministry #${i + 1} repeats the id "${m.id}"`));
+    ids.add(m.id);
+  });
+
+  const gallery = readYaml('gallery.yml') || [];
+  gallery.forEach((g) => checkImage(path.join(CONTENT, 'gallery.yml'), g.image));
+
+  const events = markdownFiles('events').map((e) => {
+    need(e.file, e.data, ['title', 'flyer', 'summary']);
+    checkDate(e.file, e.data.start, 'start');
+    checkDate(e.file, e.data.end, 'end');
+    if (e.data.end && e.data.start && e.data.end < e.data.start) problems.push(problem(e.file, 'end is before start'));
+    checkImage(e.file, e.data.flyer, 'flyer');
+    return { slug: e.slug, ...e.data, times: e.data.times || [], end: e.data.end || e.data.start };
+  });
+
+  const prayers = markdownFiles('prayers').map((p) => {
+    need(p.file, p.data, ['title', 'summary', 'date']);
+    checkDate(p.file, p.data.date, 'date');
+    // Each numbered line becomes one prayer point.
+    const points = p.body.split('\n').map((l) => l.trim()).filter((l) => /^\d+[.)]\s+/.test(l))
+      .map((l) => l.replace(/^\d+[.)]\s+/, ''));
+    if (points.length === 0) problems.push(problem(p.file, 'has no numbered prayer points (1. 2. 3. ...)'));
+    return { kind: 'prayer', slug: p.slug, ...p.data, scriptures: p.data.scriptures || [], points };
+  });
+
+  const sermons = markdownFiles('sermons').map((s) => {
+    need(s.file, s.data, ['title', 'summary', 'date']);
+    checkDate(s.file, s.data.date, 'date');
+    checkImage(s.file, s.data.image);
+    return { kind: 'sermon', slug: s.slug, ...s.data, prayerPoints: s.data.prayerPoints || [], bodyHtml: marked.parse(s.body) };
+  });
+
+  const slugs = new Set();
+  [...prayers, ...sermons].forEach((item) => {
+    if (slugs.has(item.slug)) problems.push(`  • Two prayer/sermon files are both called "${item.slug}". Rename one.`);
+    slugs.add(item.slug);
+  });
+
+  if (problems.length) {
+    throw new ContentError(`Content needs fixing before the site can be built:\n${problems.join('\n')}`);
+  }
+  return { settings, about, programmes, ministries, gallery, events, prayers, sermons };
+}
+
+/** Split a block of text into paragraphs (blank line between paragraphs). */
+function paragraphs(text) {
+  return String(text || '').split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+module.exports = { loadContent, paragraphs, ContentError, CONTENT, IMAGES };

@@ -1,0 +1,84 @@
+/*
+  DESIGN PLAN
+  VOICE   Celebration. A proud, joyful Nigerian Pentecostal church, as bright as a Sunday programme flyer.
+  IDEA    Yoruba cloth: indigo adire rings and dots as backgrounds, woven aso-oke strips between sections.
+  PICTURE An illustrated scene opens every page: sunrise over Osogbo's hills, a night vigil fire,
+          the flourishing palm tree. Each one moves gently.
+  COLOUR  "Royal regalia" (v0.7, 9 Dec 2026): bright adire royal blue glowing into royal violet,
+          burnished gold as light (foil gradients, halos, glows), coral as the bead accent (iyùn beads).
+          Ivory and white bands for reading. Still no near-black (the Pastor asked for bright).
+          Earlier looks: v0.6 (rainbow flyer brights), v0.5 (darker), v0.1 (first).
+  GLOW    Light, never neon: a glory aura behind the logo, slow light rays, gold-foil headings that
+          shimmer, gold hairline edges that light up on hover. All motion is transform/opacity only.
+  YORUBA  Adire (Olokun-style rings), aso-oke strips in regalia colours, coral-and-gold beadwork rings,
+          and the Solomon's knot (ìbó), the interlace found across Yoruba beadwork and carving.
+  TYPE    Fraunces (bold, warm, carved like a Bible cover) for titles and verses. Figtree for reading.
+  LAYOUT  Laptop: full-width scene with the title in its sky. Phone: title on a solid band, then the scene,
+          then content in one column, with Call / WhatsApp / Directions fixed at the bottom.
+*/
+
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 800; font-display: swap; src: url('fonts/fraunces-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 600; font-display: swap; src: url('fonts/fraunces-latin-600-italic.woff2') format('woff2'); }
+/* Yoruba letters (ẹ, ọ, ṣ and tone marks) for the small Yoruba headings; only downloaded on pages that use them */
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 600; font-display: swap; src: url('fonts/fraunces-latin-ext-600-italic.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 600; font-display: swap; src: url('fonts/fraunces-vietnamese-600-italic.woff2') format('woff2'); unicode-range: U+0300-0301, U+0303, U+0309, U+0323, U+1EA0-1EF1; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/figtree-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/figtree-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  /* Brand colours (from the church badge, set as royal regalia) */
+  --indigo: #1d3bd1;       /* adire royal blue */
+  --indigo-2: #3a5cf0;
+  --night: #2a1fa8;        /* royal violet */
+  --royal: #4b22b8;
+  --glory: linear-gradient(135deg, #2148e0 0%, #2a32c8 42%, #4f22b6 100%);   /* royal blue glowing into violet */
+  --vigil: linear-gradient(160deg, #2a30c4 0%, #4a1fae 55%, #7d1a78 100%);    /* prayer: violet into royal wine */
+  --gold: #f7bd22;
+  --gold-soft: #ffe3a0;
+  --gold-deep: #b97a06;
+  --gold-foil: linear-gradient(100deg, #e0a417 0%, #ffd760 18%, #fff7d6 32%, #ffc933 48%, #dc9a12 66%, #ffe28f 86%, #e0a417 100%);
+  --gold-line: linear-gradient(90deg, rgba(247, 189, 34, 0), #f7bd22 18%, #fff1c2 50%, #f7bd22 82%, rgba(247, 189, 34, 0));
+  --flame: #e8462e;        /* coral bead (iyùn) */
+  --hibiscus: #9b1f6e;     /* royal wine */
+  --leaf: #0b9150;         /* WhatsApp green only */
+  --glow-gold: 0 0 0 1px rgba(255, 215, 96, .55), 0 0 28px -4px rgba(255, 200, 60, .55), 0 18px 40px -22px rgba(20, 10, 90, .7);
+
+  /* Grounds and text */
+  --white: #ffffff;
+  --sun: #fff8ea;          /* ivory reading band */
+  --cloud: #f0f2fd;        /* pale indigo reading band */
+  --ink: #10153d;
+  --muted: #464d7a;
+  --line: #e4dcc4;
+
+  /* Type */
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --t-hero: clamp(42px, 7.4vw, 96px);
+  --t-title: clamp(38px, 5.6vw, 68px);
+  --t-h2: clamp(28px, 3.6vw, 44px);
+  --t-h3: 22px;
+  --t-body: 17px;
+  --t-small: 14.5px;
+
+  /* Shape and spacing */
+  --radius: 18px;
+  --radius-lg: 28px;
+  --gutter: max(5vw, 16px);
+  --band-y: clamp(48px, 7vw, 96px);
+  --shadow: 0 1px 0 rgba(16, 21, 61, .04), 0 18px 40px -24px rgba(30, 20, 110, .45);
+
+  /* Adire: indigo resist-dye pattern (Olokun-style rings, dots and stitched lines), as a tiny repeating SVG */
+  --adire: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2796%27%20height=%2796%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-opacity=%27.10%27%20stroke-width=%272%27%3E%3Ccircle%20cx=%2748%27%20cy=%2748%27%20r=%2732%27/%3E%3Ccircle%20cx=%2748%27%20cy=%2748%27%20r=%2722%27%20stroke-dasharray=%273%205%27/%3E%3Ccircle%20cx=%2748%27%20cy=%2748%27%20r=%2712%27/%3E%3Cpath%20d=%27M0%2048h12M84%2048h12M48%200v12M48%2084v12%27/%3E%3Cpath%20d=%27M8%208l10%2010M88%208L78%2018M8%2088l10-10M88%2088L78%2078%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%20fill-opacity=%27.13%27%3E%3Ccircle%20cx=%2748%27%20cy=%2748%27%20r=%274%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%275%27/%3E%3Ccircle%20cx=%2796%27%20cy=%270%27%20r=%275%27/%3E%3Ccircle%20cx=%270%27%20cy=%2796%27%20r=%275%27/%3E%3Ccircle%20cx=%2796%27%20cy=%2796%27%20r=%275%27/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Aso-oke: woven strips in the church colours */
+  --weave: repeating-linear-gradient(90deg,
+    var(--gold) 0 20px, var(--gold-deep) 20px 22px, var(--indigo) 22px 38px, #fff5dc 38px 40px,
+    var(--flame) 40px 46px, var(--royal) 46px 58px, #fff5dc 58px 60px, var(--indigo) 60px 66px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

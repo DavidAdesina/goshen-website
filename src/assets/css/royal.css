@@ -1,0 +1,205 @@
+/*
+  ROYAL: the "majestic" layer (v0.7, 9 Dec 2026).
+  Loaded last, so it refines the earlier styles without changing the page structure.
+  Ideas: royal regalia colours, gold as light, Yoruba beadwork, adire and the Solomon's knot.
+  Motion: only transform, opacity and (on two titles) a slow gold shimmer. Paused off screen
+  (.is-paused) and switched off for visitors who ask for less motion (see tokens.css).
+*/
+
+/* ── Glory light: soft gold aura and slow rays ── */
+.glory { position: absolute; pointer-events: none; display: grid; place-items: center; }
+.glory > span { grid-area: 1 / 1; border-radius: 50%; }
+.glory__aura { width: 100%; height: 100%; background: radial-gradient(circle, rgba(255, 236, 170, .62) 0%, rgba(255, 205, 80, .28) 26%, rgba(255, 190, 40, .08) 48%, rgba(255, 190, 40, 0) 68%);
+  animation: aura 7s ease-in-out infinite; }
+.glory__rays { width: 100%; height: 100%; opacity: .55;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 233, 160, .34) 0deg 3deg, rgba(255, 233, 160, 0) 3deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .7) 28%, transparent 66%); mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, .7) 28%, transparent 66%);
+  animation: spin 120s linear infinite; }
+@keyframes aura { 50% { transform: scale(1.08); opacity: .8; } }
+
+/* Behind each page's illustration, where its sun, fire or emblem sits */
+.glory--scene { z-index: -1; width: min(1000px, 66vw); aspect-ratio: 1; right: 0; top: 50%; margin-top: calc(min(1000px, 66vw) / -2); mix-blend-mode: screen; }
+@media (max-width: 700px) { .glory--scene { display: none; } }
+
+/* ── Header ── */
+.masthead { box-shadow: 0 10px 30px -22px rgba(30, 20, 110, .6); }
+.masthead::after { height: 7px; box-shadow: inset 0 1px 0 #ffe7a6, inset 0 -1px 0 var(--gold-deep); }
+.brand__name em { color: #a86a00; }
+.nav a[aria-current='page'] { background: var(--gold-foil); background-size: 220% 100%; color: var(--ink); box-shadow: 0 0 0 1px rgba(185, 122, 6, .35), 0 6px 16px -8px rgba(201, 138, 12, .9); }
+
+/* ── Buttons: gold leaf with a soft glow; light passes over on hover ── */
+.btn { position: relative; overflow: hidden; isolation: isolate; letter-spacing: .01em; }
+.btn::after { content: ''; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%); pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.btn:hover::after { transform: translateX(120%); }
+.btn--gold { background: var(--gold-foil); background-size: 220% 100%; color: #1a1236; border-color: rgba(255, 245, 207, .6);
+  box-shadow: 0 0 0 1px rgba(185, 122, 6, .45), 0 10px 26px -10px rgba(247, 189, 34, .85); }
+.btn--gold:hover { box-shadow: 0 0 0 1px rgba(185, 122, 6, .45), 0 0 30px -2px rgba(255, 210, 90, .8); }
+.btn--indigo { background: var(--glory); border-color: rgba(255, 224, 138, .7); box-shadow: 0 10px 26px -12px rgba(40, 20, 160, .9); }
+.btn--indigo:hover { box-shadow: 0 0 0 1px var(--gold), 0 0 28px -4px rgba(75, 34, 184, .8); }
+.btn--light { color: var(--indigo); box-shadow: 0 0 0 1px rgba(247, 189, 34, .8), 0 10px 26px -12px rgba(0, 0, 0, .45); }
+.btn--light:hover { box-shadow: 0 0 0 2px var(--gold), 0 0 26px -4px rgba(255, 215, 96, .8); }
+.btn--ghost:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(247, 189, 34, .25); }
+.btn--whatsapp { box-shadow: 0 10px 24px -12px rgba(6, 99, 51, .9); }
+
+/* Gold foil text, used for the biggest words only */
+.foil, .hero--photo .hero__title .word:nth-child(n+2), .theme__year span, .footer h2 {
+  background: var(--gold-foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero--photo .hero__title .word:nth-child(n+2), .theme__year span { animation: foil 9s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255, 200, 70, .45)); }
+.hero--photo .hero__title .word:nth-child(n+2) { animation: word-rise .9s cubic-bezier(.2, .8, .2, 1) both, foil 9s ease-in-out 1.2s infinite; }
+.hero--photo .hero__title .word:nth-child(3) { animation-delay: .18s, 1.4s; }
+@keyframes foil { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ── Page-top scenes ── */
+.hero--about, .hero--programmes, .hero--give { --sky: #2148e0; --sky-ink: var(--white); }
+.hero--word { --sky: #2a30c4; }
+.hero--contact { --sky: #2f3cd0; }
+.hero__title { text-shadow: 0 0 34px rgba(255, 205, 90, .35), 0 2px 14px rgba(10, 5, 60, .25); }
+.hero__lead { text-shadow: 0 1px 10px rgba(10, 5, 60, .25); }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--gold-line); z-index: 1; }
+
+/* Home banner: the crest (logo medallion in a ring of beads, with glory light behind) */
+.hero--photo { background: radial-gradient(circle at 18% 30%, rgba(255, 214, 90, .34), rgba(255, 214, 90, 0) 42%), radial-gradient(circle at 40% 110%, rgba(232, 70, 46, .28), rgba(232, 70, 46, 0) 40%), var(--adire), var(--glory);
+  background-size: auto, auto, 96px 96px, auto; }
+.hero__crest { position: relative; width: 176px; aspect-ratio: 1; margin: 22px 0 34px 22px; }
+.hero__crest .hero__badge { margin: 0; width: 100%; }
+.glory--crest { inset: -170px; z-index: -1; }
+.beads { position: absolute; inset: -30px; width: calc(100% + 60px); max-width: none; height: auto; animation: spin 140s linear infinite; filter: drop-shadow(0 0 6px rgba(255, 200, 70, .55)); }
+.hero__badge::before { display: none; }
+.hero__badge { box-shadow: 0 0 0 4px #f7bd22, 0 0 0 7px rgba(255, 245, 207, .9), 0 0 50px 4px rgba(255, 205, 80, .55), 0 24px 50px -16px rgba(20, 10, 90, .8); }
+.hero__badge::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; box-shadow: 0 0 60px 18px rgba(255, 220, 120, .55); opacity: .35; animation: halo 5s ease-in-out infinite; }
+@keyframes halo { 50% { opacity: 1; } }
+.hero__ministry { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+.photo-hero__edge { background: repeating-linear-gradient(180deg, var(--gold) 0 26px, var(--gold-deep) 26px 28px, #fff5dc 28px 31px, var(--flame) 31px 38px, var(--royal) 38px 50px, #fff5dc 50px 52px); }
+.photo-hero__media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 120px rgba(40, 20, 140, .35); }
+.hero.is-paused .glory > span, .hero.is-paused .beads, .hero.is-paused .hero__badge::after, .hero.is-paused .word { animation-play-state: paused; }
+@media (max-width: 960px) {
+  .hero__crest { width: 132px; margin: 26px 0 32px 26px; }
+  .glory--crest { inset: -120px; }
+  .beads { inset: -24px; width: calc(100% + 48px); }
+}
+
+/* ── Strips and ornaments ── */
+.weave { height: 10px; box-shadow: inset 0 1px 0 #ffe7a6, inset 0 -1px 0 var(--gold-deep); }
+.weave--thick { height: 18px; }
+.knot { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 2px 4px rgba(120, 70, 0, .3)); }
+.knot--sm { width: 26px; height: 26px; }
+.ornament { display: flex; align-items: center; gap: 18px; max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+.ornament span { flex: 1; height: 2px; background: var(--gold-line); }
+.ornament--band { padding-top: clamp(40px, 6vw, 72px); margin-bottom: calc(var(--band-y) * -0.55); }
+
+/* Yoruba word above a title */
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.eyebrow__yo { font: 600 italic 21px/1 var(--display); color: #a86a00; }
+.eyebrow__en { font-size: 12.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding-left: 10px; border-left: 1px solid var(--line); }
+.band--indigo .eyebrow__yo, .band--night .eyebrow__yo { color: var(--gold); }
+.band--indigo .eyebrow__en, .band--night .eyebrow__en { color: #dcdfff; border-color: rgba(255, 255, 255, .3); }
+
+/* ── Bands: a little light in each ── */
+.band--sun { background: radial-gradient(ellipse at 0% 0%, rgba(247, 189, 34, .16), rgba(247, 189, 34, 0) 50%), radial-gradient(ellipse at 100% 100%, rgba(75, 34, 184, .07), rgba(75, 34, 184, 0) 50%), var(--sun); }
+.band--indigo.adire, .callout { background-image: radial-gradient(ellipse at 15% 20%, rgba(255, 214, 90, .28), rgba(255, 214, 90, 0) 45%), var(--adire), var(--glory); background-size: auto, 96px 96px, auto; }
+.band--night { background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 205, 90, .22), rgba(255, 205, 90, 0) 50%), var(--adire), var(--vigil); background-size: auto, 96px 96px, auto; }
+.band--indigo h2, .band--night h2 { text-shadow: 0 0 30px rgba(255, 205, 90, .3); }
+.band--gold { background: radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 45%), var(--gold-foil); background-size: auto, 220% 100%; color: #1a1236;
+  box-shadow: inset 0 1px 0 #fff5cf, inset 0 -1px 0 var(--gold-deep); }
+
+/* ── Home: service times ── */
+.times__head > div { display: grid; }
+.next { background: var(--glory); box-shadow: 0 0 0 1px rgba(247, 189, 34, .7), 0 0 26px -6px rgba(75, 34, 184, .8); }
+.time-card { background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+.time-card::after { height: 3px; background: var(--gold-line); }
+.time-card:hover { transform: translateY(-4px); box-shadow: var(--glow-gold); }
+.time-card.is-next { background: radial-gradient(circle at 85% 0%, rgba(255, 214, 90, .4), rgba(255, 214, 90, 0) 55%), var(--glory); color: var(--white); border-color: transparent; box-shadow: var(--glow-gold); }
+.time-card.is-next .time-card__day { color: var(--gold); }
+.time-card.is-next .time-card__time { color: var(--gold-soft); }
+.time-card.is-next .time-card__where { color: #dcdfff; }
+
+/* Welcome photo in a gold frame with a glow */
+.welcome__photo img, .founder__photo img { box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--gold), 0 0 40px 4px rgba(247, 189, 34, .35), 0 30px 60px -30px rgba(40, 20, 140, .7); }
+.welcome__photo figcaption { background: var(--glory); box-shadow: 0 0 0 1px var(--gold), 0 14px 30px -14px rgba(40, 20, 140, .8); }
+
+/* Year theme */
+.theme__label { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-soft); }
+.theme__year { color: inherit; }
+.theme__art .zoom { box-shadow: 0 0 0 2px var(--gold), 0 0 60px 6px rgba(255, 200, 70, .35); }
+
+/* Featured event */
+.feature .event { box-shadow: 0 0 0 2px var(--gold), 0 0 44px -6px rgba(247, 189, 34, .55), var(--shadow); }
+.datebadge { box-shadow: 0 0 0 1.5px var(--gold), 0 8px 18px -10px rgba(40, 20, 140, .6); }
+.datebadge span:first-child { background: var(--glory); }
+
+/* Prayer cards: dark glass with a gold edge that lights up */
+.card--prayer { position: relative; overflow: hidden; border: 1.5px solid transparent;
+  background: radial-gradient(circle at 100% 0%, rgba(255, 214, 90, .22), rgba(255, 214, 90, 0) 45%) padding-box,
+    linear-gradient(160deg, #3d47d8 0%, #3a2cb4 55%, #4a1f9e 100%) padding-box,
+    linear-gradient(140deg, #ffe08a, rgba(255, 224, 138, .18) 38%, rgba(255, 224, 138, .12) 62%, #f7bd22) border-box;
+  box-shadow: 0 20px 40px -24px rgba(10, 5, 60, .8); }
+.card--prayer::before { content: ''; position: absolute; inset: 0; transform: translateX(-120%); pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 170, .22) 50%, transparent 65%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.card--prayer:hover { box-shadow: 0 0 34px -4px rgba(255, 200, 70, .6), 0 24px 40px -24px rgba(10, 5, 60, .8); }
+.card--prayer:hover::before { transform: translateX(120%); }
+.card__tag { background: rgba(255, 214, 90, .16); box-shadow: inset 0 0 0 1px rgba(255, 224, 138, .35); }
+
+/* Ministry tiles: one royal family instead of a rainbow */
+.tiles li .tile, .tiles li:nth-child(n) .tile { background: var(--white); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease, background-color .25s; }
+.tile .icon { width: 42px; height: 42px; padding: 9px; color: var(--white); background: var(--glory); box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--gold); }
+.tiles li:nth-child(3n+2) .tile .icon { background: linear-gradient(135deg, #4b22b8, #7d1a78); }
+.tiles li:nth-child(3n+3) .tile .icon { background: linear-gradient(135deg, #e8462e, #9b1f6e); }
+.tile:hover { transform: translateY(-4px); box-shadow: var(--glow-gold); }
+
+/* Ministries page badges */
+.ministry__badge, .ministry__badge[class*='badge--'] { background-color: transparent; color: var(--white);
+  background-image: radial-gradient(circle at 30% 25%, rgba(255, 230, 150, .45), rgba(255, 230, 150, 0) 50%), var(--adire), var(--glory); background-size: auto, 44px 44px, auto;
+  box-shadow: 0 0 0 6px var(--white), 0 0 0 8px var(--gold), 0 0 40px 6px rgba(247, 189, 34, .35); }
+.badge--women, .badge--worship { background-image: radial-gradient(circle at 30% 25%, rgba(255, 230, 150, .45), rgba(255, 230, 150, 0) 50%), var(--adire), linear-gradient(135deg, #4b22b8, #7d1a78) !important; }
+.badge--youth, .badge--outreach { background-image: radial-gradient(circle at 30% 25%, rgba(255, 230, 150, .45), rgba(255, 230, 150, 0) 50%), var(--adire), linear-gradient(135deg, #e8462e, #9b1f6e) !important; }
+.badge--children { color: #1a1236 !important; background-image: var(--adire), var(--gold-foil) !important; }
+
+/* Word & Prayer */
+.points li::before { background: linear-gradient(135deg, #f25a3c, #c0301e); box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--gold), 0 6px 14px -6px rgba(192, 48, 30, .8); }
+.declaration { background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 205, 90, .3), rgba(255, 205, 90, 0) 55%), var(--adire), var(--vigil); background-size: auto, 96px 96px, auto; box-shadow: 0 0 0 1.5px rgba(247, 189, 34, .8), 0 0 50px -10px rgba(247, 189, 34, .5); }
+.verse--card { border-left: 3px solid var(--gold); }
+.verse--key { background: var(--gold-foil); background-size: 220% 100%; }
+
+/* Give: the bank card glows like a gold-edged plaque */
+.bank { background: radial-gradient(circle at 90% 0%, rgba(255, 214, 90, .4), rgba(255, 214, 90, 0) 50%), var(--adire), var(--glory); background-size: auto, 96px 96px, auto;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 0 50px -8px rgba(247, 189, 34, .55), 0 30px 60px -30px rgba(40, 20, 140, .8); }
+
+/* Pictures */
+.zoom { transition: box-shadow .3s ease; }
+.zoom:hover { box-shadow: 0 0 0 2px var(--gold), 0 0 30px -4px rgba(247, 189, 34, .6); }
+.jump a:hover { background: var(--gold-foil); background-size: 220% 100%; }
+
+/* ── Footer ── */
+.footer { background-image: radial-gradient(ellipse at 12% 0%, rgba(255, 214, 90, .26), rgba(255, 214, 90, 0) 40%), var(--adire), var(--glory); background-size: auto, 96px 96px, auto; }
+.logo-card { box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px rgba(255, 245, 207, .35), 0 0 50px 0 rgba(255, 205, 80, .45); }
+.footer__knot { margin-top: 18px; }
+.footer__knot .knot { width: 38px; height: 38px; }
+.footer__base { border-top: 0; position: relative; }
+.footer__base::before { content: ''; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 1px; background: var(--gold-line); opacity: .8; }
+
+/* Phone action bar */
+@media (max-width: 760px) { .actionbar { border-top: 0; box-shadow: 0 -2px 0 var(--gold), 0 -10px 30px -12px rgba(40, 20, 140, .5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glory__rays { display: none; }
+}
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* About: registered ministry (CAC) */
+.registered { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.registered .section-head { margin-bottom: 18px; }
+.facts { display: grid; gap: 0; margin: 0 0 18px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.facts > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: 0; }
+.facts dt { color: var(--muted); font-size: 14.5px; }
+.facts dd { margin: 0; font-weight: 600; }
+.facts strong { font-size: 18px; letter-spacing: .04em; color: var(--indigo); }
+.registered__cert { margin: 0; max-width: 420px; justify-self: center; }
+.registered__cert .zoom { display: block; border-radius: 6px; box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--gold), 0 0 40px 4px rgba(247, 189, 34, .3), 0 30px 60px -30px rgba(40, 20, 140, .7); }
+.registered__cert figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
+@media (max-width: 860px) {
+  .registered { grid-template-columns: minmax(0, 1fr); }
+  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+.footer__base a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
