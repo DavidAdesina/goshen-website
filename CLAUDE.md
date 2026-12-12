@@ -29,6 +29,15 @@ Read README.md (how everything works) before larger changes. MAINTENANCE.md is t
 - Don't change `infra/` unless asked. If `terraform plan` shows unexpected changes or any destroy/replace, stop and report.
 - Don't change `siteUrl` in settings.yml.
 
+## Keeping the handover docs up to date
+The guides must always match how the site really works, because the Pastor or a new helper may have to take over using only these files.
+- After every change, check whether any of these need updating, and update them in the same commit: README.md, MAINTENANCE.md, infra/README.md, deploy/README.md, content/events/README.md, content/prayers/README.md, and this CLAUDE.md.
+- Update the docs when something changes HOW things work, for example: a new kind of content or a new settings field (README section 5); a change to setup, publishing or deploy messages (README sections 4 and 6); anything about accounts, costs, emails/alerts, renewals, security or handover (MAINTENANCE.md, including Part 9 "Key facts"); any infra change (infra/README.md file table, plus MAINTENANCE.md if it affects costs, alerts or key facts); an open question the Pastor has answered (remove it from this file).
+- Do NOT edit the docs for routine content changes (new events, prayer sets, sermons, gallery pictures, new service times or phone numbers). The docs explain how to make those changes; they don't list the content.
+- MAINTENANCE.md is for a non-technical reader: plain British English, short sentences, every technical word explained or listed in Part 10. Keep its part numbers, because README links to them.
+- Never write the AWS root login email, passwords, codes or anyone's personal email into any doc.
+- In your summary of each change, say which docs you updated, or "docs: no change needed" and why.
+
 ## Normal workflow for a change
 1. Make the edit(s) in `content/` (or `src/` if it's a layout change).
 2. `npm test` and fix anything it reports.
