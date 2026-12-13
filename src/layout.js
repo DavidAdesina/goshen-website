@@ -86,7 +86,7 @@ ${KNOT_DEFS}
       <i class="menu-btn__open">${icon('menu')}</i><i class="menu-btn__close">${icon('close')}</i><span>Menu</span>
     </button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <ul>${NAV.map((n) => html`<li><a href="${root}${n.href}"${n.key === page ? html` aria-current="page"` : ''}>${n.label}</a></li>`)}</ul>
+      <ul>${NAV.map((n) => html`<li${n.key === 'home' ? html` class="nav__home"` : ''}><a href="${root}${n.href}"${n.key === page ? html` aria-current="page"` : ''}>${n.label}</a></li>`)}</ul>
       <a class="btn btn--gold nav__cta" href="${root}contact.html#visit">Plan a visit</a>
     </nav>
   </div>

@@ -161,7 +161,7 @@ function newestAnnouncement() {
 
 async function examplePhoto(label, w, h, colour) {
   const sharp = require('sharp');
-  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${colour}"/><text x="50%" y="50%" font-family="Arial" font-size="${Math.round(Math.min(w, h) / 9)}" fill="#fff" text-anchor="middle" dominant-baseline="middle">${label}</text></svg>`);
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${colour}"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4"/><text x="50%" y="50%" font-family="Arial" font-size="${Math.round(Math.min(h / 9, (w * 0.85) / (label.length * 0.62)))}" fill="#fff" text-anchor="middle" dominant-baseline="middle">${label}</text></svg>`);
   return sharp(svg).jpeg({ quality: 80 }).toBuffer();
 }
 
