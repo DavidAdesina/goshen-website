@@ -138,7 +138,7 @@
 .viewer::backdrop { background: rgba(7, 11, 51, .86); }
 .viewer[open] { animation: viewer-in .3s cubic-bezier(.2, .8, .2, 1); }
 @keyframes viewer-in { from { opacity: 0; transform: scale(.96); } }
-.viewer img { width: 100%; height: auto; }
+.viewer img { width: 100%; height: auto; max-height: calc(94vh - 150px); max-height: calc(94svh - 150px); object-fit: contain; }   /* tall pictures (long screenshots) leave room for the button and caption */
 .viewer__caption { margin: 0; padding: 12px 64px 16px 18px; font-weight: 700; }
 .viewer__close { position: sticky; top: 10px; float: right; margin: 10px 10px -54px 0; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--gold); color: var(--ink); cursor: pointer; }
 

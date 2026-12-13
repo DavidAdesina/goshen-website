@@ -56,7 +56,7 @@
       if (e.key === 'Escape' && root.classList.contains('menu-open')) { setOpen(false); btn.focus(); }
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1240) setOpen(false); });
   });
 
   /* ── Sections fade in as they scroll into view (only those not already on screen) ── */
