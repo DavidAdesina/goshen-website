@@ -1,9 +1,12 @@
-/** Ministries page: every ministry on one page, with jump links, then Faith in Action (content/community.yml). */
+/**
+ * Ministries page: every ministry on one page, with jump links, then Faith in Action (content/community.yml).
+ * A ministry can have an optional leader card (`leader` in content/ministries.yml).
+ */
 
 const { html } = require('../lib/html');
 const { paragraphs } = require('../lib/content');
 const { icon } = require('../icons');
-const { hero, button, whatsappUrl, zoomable, scripture, knot, weave } = require('../components');
+const { hero, button, whatsappUrl, picture, zoomable, scripture, knot, weave } = require('../components');
 
 const FIA_ID = 'faith-in-action';
 
@@ -29,6 +32,7 @@ module.exports = function ministries({ settings: s, ministries: list, community:
           ${m.points ? html`<ul class="ticks">${m.points.map((p) => html`<li>${p}</li>`)}</ul>` : ''}
           ${m.scripture ? html`<p class="ministry__ref">${icon('book')}${m.scripture}</p>` : ''}
           ${c && linkFrom.has(m.id) ? html`<p><a class="ministry__more" href="#${FIA_ID}"><span>${c.linkText || `See ${c.title}`}</span>${icon('arrow')}</a></p>` : ''}
+          ${m.leader ? leaderCard(m.leader, root) : ''}
         </div>
       </div>
     </section>`)}
@@ -43,6 +47,36 @@ module.exports = function ministries({ settings: s, ministries: list, community:
     </div>
   </section>`;
 };
+
+/**
+ * The person who leads a ministry (optional `leader` in ministries.yml).
+ * A short card is always shown; the fuller story folds away behind a native <details>
+ * button, so phones stay short and it works without JavaScript.
+ */
+function leaderCard(l, root) {
+  const s = l.service;
+  const hasStory = l.story?.length || l.saying || l.scripture;
+  return html`
+  <div class="leader">
+    ${l.photo ? html`<figure class="leader__photo">${picture(l.photo, l.alt, { root, sizes: '(max-width: 600px) 86vw, 340px' })}</figure>` : ''}
+    <div class="leader__body">
+      <p class="leader__label">Led by</p>
+      <h3 class="leader__name">${l.name}</h3>
+      <p class="leader__role">${l.role}</p>
+      <p>${l.intro}</p>
+      ${s ? html`<p class="leader__meets">${icon('clock')}<span><strong>${s.name}:</strong> every ${s.day}, ${s.time}${s.where ? html`. ${s.where}` : ''}.</span></p>` : ''}
+    </div>
+    ${hasStory ? html`
+    <details class="leader__story">
+      <summary><span>${l.storyLabel || 'Read more'}</span></summary>
+      <div class="leader__more">
+        ${(l.story || []).map((part) => html`<h4>${part.heading}</h4><p>${part.text}</p>`)}
+        ${l.saying ? html`<p class="leader__saying">${l.saying}</p>` : ''}
+        ${l.scripture ? scripture(l.scripture.text, l.scripture.ref) : ''}
+      </div>
+    </details>` : ''}
+  </div>`;
+}
 
 /**
  * Faith in Action: the Pastor's youth and community initiative.

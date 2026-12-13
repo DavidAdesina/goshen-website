@@ -347,6 +347,20 @@ The Pastor's earlier step-by-step guide ("Goshen website setup guide", with pict
 | **Every 6–12 months** | In the site folder: `git pull`, `npm install`, `npm test`, `npm audit` (should report 0 vulnerabilities). In `infra/`: `terraform plan`, which should say "No changes". Check the budget alert still lists the right people. | Helper |
 | **When a helper changes** | Part 6 | Pastor and helpers |
 
+### Sending new words or pictures for the website
+
+Most visitors read the website on a phone. Long pages on a small screen mean a lot of scrolling, and people stop
+reading. So:
+
+- **Short first, more behind a button.** A profile or story shows two or three sentences. The rest is folded away
+  behind a "Read more" button for anyone who wants it. Send the full text; the helper will shorten it and send it
+  back for you to check.
+- **The person must check their own words.** If someone else wrote a profile (or a computer helped write it), the
+  person it describes should read and approve it before it goes live.
+- **Only true facts.** The helper won't add names, dates or claims that weren't sent.
+- **Pictures:** clear photos taken in church work best, with the person facing the camera. Avoid photos taken at
+  home, and anything showing bank details, other people's phone numbers or children whose parents haven't agreed.
+
 ---
 
 ## Part 9: Key facts

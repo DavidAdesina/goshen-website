@@ -7,7 +7,7 @@ Read README.md (how everything works) before larger changes. MAINTENANCE.md is t
 ## How the site works
 - Plain Node static generator, no framework. `npm run build` → `dist/`. `npm test` = build + checks (links, images, headings, ids, alt text, CSP). Must end "All N pages passed".
 - Content lives in `content/` (YAML + markdown). Templates in `src/`. Most requests from the Pastor are content edits, not template changes.
-- Settings: `content/settings.yml`. Events: `content/events/*.md` (see its README). Prayer sets: `content/prayers/*.md`. Sermons: `content/sermons/`. Services: `content/programmes.yml`. Gallery: `content/gallery.yml`. Faith in Action (the Pastor's youth and community initiative, end of the Ministries page): `content/community.yml`, photos in `content/images/community/`. Images: `content/images/...` (build converts to hashed WebP).
+- Settings: `content/settings.yml`. Events: `content/events/*.md` (see its README). Prayer sets: `content/prayers/*.md`. Sermons: `content/sermons/`. Services: `content/programmes.yml`. Ministries: `content/ministries.yml`, each with an optional `leader:` card (Deborah Women's Ministry has Mrs Odunayo Alabi-Araoye), photos in `content/images/people/`. Gallery: `content/gallery.yml`. Faith in Action (the Pastor's youth and community initiative, end of the Ministries page): `content/community.yml`, photos in `content/images/community/`. Images: `content/images/...` (build converts to hashed WebP).
 - Events move to "Past" automatically by end date (Lagos time). Dates are "YYYY-MM-DD" in quotes; times like "09:30" in quotes.
 - Strict Content Security Policy: no inline styles or scripts, no third-party scripts, embeds, trackers or fonts. Keep it that way.
 - Empty social links (e.g. `facebook: ""`) hide their buttons. Don't add a social link unless the church gives an official page address.
@@ -16,6 +16,7 @@ Read README.md (how everything works) before larger changes. MAINTENANCE.md is t
 - British English. Plain, warm, short sentences. Nigerian (WAT) times. Keep the Pastor's own wording for prayers, scriptures and declarations; fix only obvious typos.
 - Check scripture references exist (e.g. a flyer once said 1 Kings 18:48, which doesn't exist). Flag anything that conflicts (two different times for one service) and ask rather than guess.
 - Never invent facts: names, dates, times, photos, testimonies.
+- Phones first. Most visitors are on mobile. Long material (profiles, histories) gets a short always-visible summary (2–3 sentences) with the rest folded away behind "Read more" (like the ministry `leader.story`), never a long block in the middle of a page. Shorten using only what was sent, and say what was cut. If text was drafted for the church by someone else or by AI, flag the parts that need the person's approval. Advise the Pastor kindly when a request would make a page long on a phone (MAINTENANCE.md Part 8, "Sending new words or pictures").
 
 ## Pictures
 - Before adding a picture, check it for private details: bank details on screens, phone numbers that aren't the church's, home addresses, other churches' logos, children without consent. Crop or ask.

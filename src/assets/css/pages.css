@@ -90,6 +90,27 @@
 .ministry__more { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--indigo); color: var(--white); font-weight: 700; text-decoration: none; }
 .ministry__more .icon { width: 20px; height: 20px; transition: transform .2s ease; }
 .ministry__more:hover .icon { transform: translateX(4px); }
+/* Ministry leader card (optional `leader` in ministries.yml): short card, fuller story folded away */
+.leader { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px clamp(20px, 3vw, 32px); align-items: center; margin-top: 28px;
+  padding: clamp(16px, 2.4vw, 26px); background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--hibiscus); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.ministry--a .leader { background: var(--sun); }
+.leader__photo { margin: 0; }
+.leader__photo img { width: 100%; border-radius: var(--radius); }
+.ministry__text .leader__label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--hibiscus); }
+.leader__name { font: 800 clamp(22px, 2.4vw, 28px)/1.15 var(--display); color: var(--indigo); margin: 4px 0 2px; }
+.ministry__text .leader__role { margin: 0 0 10px; font: 600 italic 18px var(--display); color: var(--flame); }
+.ministry__text .leader__meets { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 0; padding: 12px 14px; border-radius: var(--radius); background: var(--cloud); font-size: 16px; }
+.leader__meets .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--flame); }
+.leader__story { grid-column: 1 / -1; padding-top: 16px; border-top: 2px dashed var(--line); }
+.leader__story summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--indigo); color: var(--white); font-weight: 700; cursor: pointer; list-style: none; }
+.leader__story summary::-webkit-details-marker { display: none; }
+.leader__story summary::after { content: '+'; font-size: 24px; line-height: 1; }
+.leader__story[open] summary::after { content: '\2212'; }
+.leader__story summary:hover { background: var(--gold); color: var(--ink); }
+.leader__more { max-width: 70ch; padding-top: 6px; }
+.leader__more h4 { margin: 20px 0 4px; font: 800 20px/1.2 var(--display); color: var(--indigo); }
+.ministry__text .leader__saying { margin: 24px 0; padding-left: 16px; border-left: 4px solid var(--gold); font: 600 italic clamp(19px, 1.9vw, 22px)/1.45 var(--display); color: var(--indigo); }
+@media (max-width: 860px) { .leader { grid-template-columns: minmax(0, 1fr); } .leader__photo { max-width: 440px; } }
 .jump a.jump__feature { background: var(--indigo); color: var(--white); }
 .jump a.jump__feature:hover { color: var(--ink); }
 

@@ -82,7 +82,7 @@ async function brandImages() {
 async function build() {
   const started = Date.now();
   const content = loadContent();
-  const { settings, events, prayers, sermons, gallery, community, about: aboutData } = content;
+  const { settings, events, prayers, sermons, gallery, community, ministries: ministryList, about: aboutData } = content;
 
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
@@ -91,6 +91,7 @@ async function build() {
   await processAll([
     ...events.map((e) => e.flyer), ...gallery.map((g) => g.image), ...sermons.map((s) => s.image),
     ...(community?.festival?.groups || []).flatMap((g) => (g.photos || []).map((p) => p.image)),
+    ...(ministryList || []).map((m) => m.leader?.photo),
     aboutData.founder.photo, settings.yearTheme?.image, settings.homeStyle === 'photo' && settings.homePhoto, settings.registration?.certificate, 'resources/partnership-invitation.png',
   ], DIST);
   await brandImages();

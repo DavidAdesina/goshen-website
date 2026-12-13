@@ -233,6 +233,7 @@ Almost every change is a small edit to one file in `content/`.
 | Add a sermon | Copy the file in `content/sermons/` |
 | Add a gallery picture | Put the picture in `content/images/gallery/` and add two lines to `content/gallery.yml` |
 | Change "Faith in Action" (the youth and community initiative on the Ministries page) | `content/community.yml`. Its photos are in `content/images/community/`, and each one needs an `alt:` line saying what it shows. Set `show: false` to hide the whole section. |
+| Add or change a ministry leader (the "Led by" card, e.g. Mrs Alabi-Araoye in Deborah Women's Ministry) | `content/ministries.yml`, the `leader:` part of that ministry. The notes at the top of the file explain each line. Their photo goes in `content/images/people/`. Keep the always-shown `intro` to two or three sentences; anything longer goes in `story`, which visitors open with a "Read more" button. `meets:` takes the service's name from `content/programmes.yml`, so the time shown always matches the timetable. |
 | Remove something | Delete its file (and its picture, if no longer used) |
 
 **Events look after themselves:** they move from "Coming up" to "Past programmes" on their own once their end date has

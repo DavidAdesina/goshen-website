@@ -4,6 +4,19 @@
 #  `icon` picks a drawing from src/icons.js (prayer, women, men, children, youth,
 #  family, outreach, worship, welfare).
 #  `points` is an optional bullet list.
+#
+#  `leader` is optional: a short card about the person who leads the ministry
+#  (see Deborah Women's Ministry below). Keep it short, because most visitors read on phones:
+#    name, role     who they are (both needed)
+#    photo, alt     picture in content/images/people/, and a short description of it
+#    intro          two or three sentences, always shown
+#    meets          the `name` of a weekly service in programmes.yml; shows its day,
+#                   time and place, so the times are only ever typed in one place
+#    story          optional fuller story, folded away behind a "Read more" button.
+#                   A list of short parts, each with a `heading` and `text`.
+#    storyLabel     the button's words, e.g. "Read her story" (default "Read more")
+#    saying         optional short saying of theirs, shown at the end of the story
+#    scripture      optional verse at the end of the story: `text` and `ref`
 # ─────────────────────────────────────────────────────────────
 
 - id: prayer
@@ -17,6 +30,28 @@
   name: Deborah Women's Ministry
   about: Raising prayerful, faithful and spiritually empowered women who influence their homes, church and society. Through the Deborah Hour prayer programme, women stand in the gap for their families, children and communities.
   scripture: Judges 4:4–5
+  # From the profile the Pastor sent (13 Dec 2026), shortened. Facts only from that profile.
+  leader:
+    name: Mrs Odunayo Alabi-Araoye
+    role: Founder and Convener, Deborah Hour
+    photo: people/odunayo-alabi-araoye-with-pastor-adams.jpg
+    alt: Mrs Odunayo Alabi-Araoye and her husband, Pastor Adams Alabi-Araoye, smiling together in the church
+    intro: She is the wife of Pastor Adams Alabi-Araoye, our Founder and Senior Pastor. A passionate intercessor, she founded Deborah Hour to teach women to pray and to stand in the gap for their marriages, children and families.
+    meets: Deborah Hour
+    storyLabel: Read her story
+    story:
+      - heading: Her spiritual heritage
+        text: Mrs Alabi-Araoye was born in Ilara, Ondo State, and raised in the Christ Apostolic Church (CAC). Her grandmother, Mama Aladekugbe, was a woman of prayer who worked with Apostle Joseph Ayo Babalola, the pioneering General Evangelist of the CAC. Under her guidance, she learned prayer, faith, holiness and complete dependence on God.
+      - heading: Her calling
+        text: She joined her husband in the ministry with a burning passion for prayer and a firm belief that no situation is beyond the power of God. She has spent many years interceding for individuals and families, and teaching women to build a consistent prayer life.
+      - heading: Deborah Hour
+        text: Inspired by Deborah, the prophetess and courageous leader in the Bible, Deborah Hour seeks to raise spiritually strong women who stand in the gap for their marriages, children, families and communities. It is a place where women learn to pray, encourage one another and find support in personal, emotional and spiritual challenges.
+      - heading: Faith and family
+        text: A devoted wife and mother, she believes a strong Christian home is built on prayer, love, faith and the fear of God. Her life reflects a legacy of prayer passed from one generation to the next, as her grandmother passed it to her.
+    saying: No situation is greater than God, no battle is beyond His power, and no sincere prayer offered in faith is wasted.
+    scripture:
+      text: The effectual fervent prayer of a righteous man availeth much.
+      ref: James 5:16 (KJV)
 
 - id: men
   icon: men

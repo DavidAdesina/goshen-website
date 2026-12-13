@@ -101,6 +101,18 @@ function loadContent() {
     need(ministriesFile, m, ['id', 'name', 'about']);
     if (ids.has(m.id)) problems.push(problem(ministriesFile, `ministry #${i + 1} repeats the id "${m.id}"`));
     ids.add(m.id);
+    const l = m.leader;
+    if (l) {
+      need(ministriesFile, l, ['name', 'role', 'intro']);
+      if (l.photo) { need(ministriesFile, l, ['alt']); checkImage(ministriesFile, l.photo, `${m.id} leader photo`); }
+      (l.story || []).forEach((part) => need(ministriesFile, part, ['heading', 'text']));
+      if (l.scripture) need(ministriesFile, l.scripture, ['text', 'ref']);
+      if (l.meets) {
+        const service = (programmes?.weekly || []).find((p) => p.name === l.meets);
+        if (service) l.service = service;
+        else problems.push(problem(ministriesFile, `${m.id} leader: "meets: ${l.meets}" doesn't match the name of any weekly service in programmes.yml`));
+      }
+    }
   });
 
   const gallery = readYaml('gallery.yml') || [];
