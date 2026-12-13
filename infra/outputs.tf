@@ -26,3 +26,32 @@ output "iam_user_signin_url" {
   description = "Console sign-in page for IAM users in the Goshen account"
   value       = "https://${data.aws_caller_identity.current.account_id}.signin.aws.amazon.com/console"
 }
+
+# --- Announcements editor and automatic publishing ---
+# GitHub repository variables (Settings -> Secrets and variables -> Actions -> Variables):
+# AWS_DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID and ALERT_TOPIC_ARN. See deploy/README.md.
+output "deploy_role_arn" {
+  description = "AWS_DEPLOY_ROLE_ARN for GitHub Actions"
+  value       = aws_iam_role.deploy.arn
+}
+
+output "alert_topic_arn" {
+  description = "ALERT_TOPIC_ARN for GitHub Actions (emails about the editor and failed publishing)"
+  value       = aws_sns_topic.editor.arn
+}
+
+# Used by tools/editor-admin.mjs.
+output "editor_table" {
+  description = "DynamoDB table of the announcements editor (phones, setup links)"
+  value       = aws_dynamodb_table.editor.name
+}
+
+output "editor_github_app_parameter" {
+  description = "SSM parameter holding the GitHub App's details"
+  value       = aws_ssm_parameter.github_app.name
+}
+
+output "editor_function_name" {
+  description = "The announcements editor's Lambda function"
+  value       = aws_lambda_function.editor.function_name
+}

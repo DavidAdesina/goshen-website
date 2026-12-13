@@ -25,11 +25,11 @@
 .brand__name em { font-style: normal; color: #d9480f; }
 
 .nav ul { display: flex; gap: 2px; }
-.nav a:not(.btn) { display: block; padding: 10px 12px; border-radius: 999px; font-weight: 700; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
+.nav a:not(.btn) { display: block; padding: 10px; border-radius: 999px; font-weight: 700; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
 .nav a:not(.btn):hover { background: var(--cloud); }
 .nav a[aria-current='page'] { color: var(--ink); background: var(--gold); }
 .nav { display: flex; align-items: center; gap: 12px; }
-.nav__cta { margin-left: 8px; }
+.nav__cta { margin-left: 8px; white-space: nowrap; }
 
 .menu-btn { display: none; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 2px solid var(--indigo); border-radius: 999px; background: var(--white); color: var(--indigo); font: 700 15px var(--body); cursor: pointer; }
 .menu-open .menu-btn { background: var(--gold); border-color: var(--gold); color: var(--ink); }
@@ -37,8 +37,9 @@
 .menu-btn__close, .menu-open .menu-btn__open { display: none !important; }
 .menu-open .menu-btn__close { display: contents !important; }
 
-/* Below 1080px the navigation folds into a menu (only when JavaScript is running; otherwise it scrolls). */
-@media (max-width: 1080px) {
+/* Below 1240px the navigation folds into a menu (only when JavaScript is running; otherwise it scrolls).
+   The full bar needs about 1100px of room; keep this in step with site.js if menu items are added. */
+@media (max-width: 1240px) {
   .masthead__bar { flex-wrap: wrap; }
   .nav { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .nav__cta { display: none; }

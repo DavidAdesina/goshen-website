@@ -8,7 +8,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DIST = path.join(__dirname, '..', 'dist');
+// GOSHEN_DIST_DIR lets the automatic tests check a build made somewhere else.
+const DIST = process.env.GOSHEN_DIST_DIR ? path.resolve(process.env.GOSHEN_DIST_DIR) : path.join(__dirname, '..', 'dist');
 const problems = [];
 const pages = [];
 (function walk(dir) {

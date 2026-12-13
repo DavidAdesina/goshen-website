@@ -148,8 +148,12 @@ const scenes = {
   </svg>`,
 };
 
+// Announcements share the Programmes scene: the talking drum (gángan) is how news was announced
+// across Yorubaland, so it suits them well.
+const ALIASES = { announcements: 'programmes' };
+
 function scene(name) {
-  return raw(scenes[name] || scenes.home);
+  return raw(scenes[ALIASES[name] || name] || scenes.home);
 }
 
 module.exports = { scene };

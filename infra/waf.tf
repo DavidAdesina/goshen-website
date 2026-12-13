@@ -3,7 +3,7 @@
 # CloudFront flat-rate plans need a WAF web ACL attached to the distribution,
 # and it can't be removed while the plan is active. On the plan its cost is
 # included. The Free plan allows up to 5 rules, AWS managed rules included.
-# These three are AWS's own basic protections:
+# Three are AWS's own basic protections, plus a rate limit for the announcements editor:
 #   - IP reputation list: blocks addresses known for bots and attacks
 #   - Core rule set: common web attacks (the site is static, so it rarely
 #     matters, but it costs nothing on the plan)
@@ -52,10 +52,32 @@ resource "aws_wafv2_web_acl" "site" {
       none {}
     }
 
+    # Not for the announcements editor (/api/): this rule set blocks anything sent that is bigger
+    # than 8 KB, which is every photo, and could mistake a message that mentions code for an attack.
+    # The editor's server checks every request itself (only set-up phones may post), and the
+    # rate limit below protects it.
     statement {
       managed_rule_group_statement {
         name        = "AWSManagedRulesCommonRuleSet"
         vendor_name = "AWS"
+
+        scope_down_statement {
+          not_statement {
+            statement {
+              byte_match_statement {
+                search_string         = "/api/"
+                positional_constraint = "STARTS_WITH"
+                field_to_match {
+                  uri_path {}
+                }
+                text_transformation {
+                  priority = 0
+                  type     = "NONE"
+                }
+              }
+            }
+          }
+        }
       }
     }
 
@@ -84,6 +106,46 @@ resource "aws_wafv2_web_acl" "site" {
     visibility_config {
       cloudwatch_metrics_enabled = true
       metric_name                = "known-bad-inputs"
+      sampled_requests_enabled   = true
+    }
+  }
+
+  # The announcements editor: at most 300 requests in 5 minutes from one internet address.
+  # Posting an announcement with 8 photos takes about 15; someone guessing setup links would
+  # be stopped quickly. (The Free plan allows 5 rules; this is the fourth.)
+  rule {
+    name     = "editor-rate-limit"
+    priority = 3
+
+    action {
+      block {}
+    }
+
+    statement {
+      rate_based_statement {
+        limit                 = 300
+        evaluation_window_sec = 300
+        aggregate_key_type    = "IP"
+
+        scope_down_statement {
+          byte_match_statement {
+            search_string         = "/api/"
+            positional_constraint = "STARTS_WITH"
+            field_to_match {
+              uri_path {}
+            }
+            text_transformation {
+              priority = 0
+              type     = "NONE"
+            }
+          }
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "editor-rate-limit"
       sampled_requests_enabled   = true
     }
   }

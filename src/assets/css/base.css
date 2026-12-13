@@ -1,6 +1,7 @@
 /* Base: page defaults, type, links, focus. */
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }   /* "hidden" always wins over a display rule (e.g. .empty { display: flex }) */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 112px; }
 body { margin: 0; background: var(--white); color: var(--ink); font: 400 var(--t-body)/1.6 var(--body); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }

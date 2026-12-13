@@ -6,6 +6,7 @@ infra/*.tfstate
 infra/*.tfstate.*
 infra/*.tfplan
 tools/screens/
+.demo/
 *.zip
 infra/.terraform.tfstate.lock.info
 .env*
@@ -18,3 +19,10 @@ override.tf
 terraform.rc
 Thumbs.db
 desktop.ini
+
+# The announcements editor's Lambda package, made by terraform (infra/editor.tf)
+infra/.build/
+__pycache__/
+# Private keys (e.g. the GitHub App key). Never commit these.
+*.pem
+*.key

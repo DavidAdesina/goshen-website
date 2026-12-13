@@ -15,11 +15,12 @@ import os, sys, re
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('BASE', 'http://localhost:8080')
+sys.stdout.reconfigure(encoding='utf-8')
 OUT = os.path.join(os.path.dirname(__file__), 'screens')
 os.makedirs(OUT, exist_ok=True)
 PAGES = ['index.html', 'about.html', 'ministries.html', 'programmes.html', 'word-and-prayer.html',
          'word/2026-12-no-evil-carryover-into-2027.html', 'word/dont-give-up-before-your-miracle.html',
-         'give.html', 'contact.html', 'privacy.html', 'missing-page-test.html']
+         'give.html', 'contact.html', 'privacy.html', 'announcements.html', 'missing-page-test.html']
 SIZES = {'phone': (360, 740), 'tablet': (768, 1024), 'laptop': (1366, 820)}
 problems = []
 
@@ -37,7 +38,7 @@ def scroll_through(page):
     page.evaluate("""async () => { document.documentElement.style.scrollBehavior = 'auto'; for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); } window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 900)); }""")
 
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(channel=os.environ.get('CHANNEL') or None)   # CHANNEL=chrome uses the installed Chrome
 
     # 1. Every page at every size
     for name, (w, h) in SIZES.items():
@@ -63,6 +64,21 @@ with sync_playwright() as p:
             page.close()
         ctx.close()
     print('Pages and sizes checked.')
+
+    # 1b. The menu bar: at every common laptop width the links must not run into each other or the name
+    for w in (1024, 1180, 1240, 1241, 1280, 1366, 1440, 1920):
+        page = browser.new_page(viewport={'width': w, 'height': 800}); label = f'menu at {w}px'
+        watch(page, label)
+        page.goto(f'{BASE}/index.html', wait_until='networkidle')
+        clash = page.evaluate("""() => { const items = [document.querySelector('.brand__name'), ...document.querySelectorAll('#site-nav a')]
+            .filter(el => el && el.offsetParent && getComputedStyle(document.querySelector('#site-nav')).visibility !== 'hidden');
+          const r = items.map(el => el.getBoundingClientRect()); const bad = [];
+          for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++)
+            if (r[i].right > r[j].left + 1 && r[j].right > r[i].left + 1 && r[i].bottom > r[j].top + 1 && r[j].bottom > r[i].top + 1) bad.push(items[i].textContent.trim() + ' / ' + items[j].textContent.trim());
+          return bad; }""")
+        if clash: fail(f'{label}: menu items overlap: {clash}')
+        page.close()
+    print('Menu checked at laptop widths.')
 
     # 2. Interactions on a phone
     ctx = browser.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True)

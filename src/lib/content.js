@@ -8,14 +8,25 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const yaml = require('js-yaml');
 const matter = require('gray-matter');
 const { marked } = require('marked');
 const { escapeHtml } = require('./html');
 const { isValidDate } = require('./dates');
+const core = require('./announcements-core');
 
-const CONTENT = path.join(__dirname, '..', '..', 'content');
+// GOSHEN_CONTENT_DIR lets the automatic tests and the demo build from a copy of the content.
+const CONTENT = process.env.GOSHEN_CONTENT_DIR ? path.resolve(process.env.GOSHEN_CONTENT_DIR) : path.join(__dirname, '..', '..', 'content');
 const IMAGES = path.join(CONTENT, 'images');
+
+/**
+ * A short fingerprint of an announcement file. The editor's server works it out the same way, so the
+ * editor can tell when the Pastor's latest change has reached the live website.
+ */
+function contentVersion(text) {
+  return crypto.createHash('sha1').update(String(text).replace(/\r\n?/g, '\n'), 'utf8').digest('hex').slice(0, 12);
+}
 
 // Markdown: content is written by the church, but we still refuse raw HTML inside it,
 // so a pasted <script> or <iframe> shows as text instead of running.
@@ -47,13 +58,19 @@ function readYaml(name) {
 
 function markdownFiles(folder) {
   const dir = path.join(CONTENT, folder);
+  if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
     .filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
     .sort()
     .map((f) => {
       const file = path.join(dir, f);
-      const { data, content } = matter(fs.readFileSync(file, 'utf8'), matterOptions);
-      return { file, slug: f.replace(/\.md$/, ''), data: data || {}, body: content.trim() };
+      const raw = fs.readFileSync(file, 'utf8');
+      try {
+        const { data, content } = matter(raw, matterOptions);
+        return { file, slug: f.replace(/\.md$/, ''), data: data || {}, body: content.trim(), raw };
+      } catch (err) {
+        throw new ContentError(problem(file, `could not be read (${err.message.split('\n')[0]}). Check the lines between the two --- lines.`));
+      }
     });
 }
 
@@ -167,10 +184,33 @@ function loadContent() {
     slugs.add(item.slug);
   });
 
+  // Announcements: written by the Pastor in the editor (/editor/), or by hand. See content/announcements/README.md.
+  // The same checks run in the editor's server before anything is saved (src/lib/announcements-core.js).
+  const announcements = markdownFiles('announcements').map((a) => {
+    if (!core.isValidId(a.slug)) {
+      problems.push(problem(a.file, 'the file name must be lowercase letters, numbers and hyphens, like 2026-12-20-crossover-night.md'));
+    }
+    core.checkStored(a.data, a.body).forEach((p) => problems.push(problem(a.file, p)));
+    const photos = Array.isArray(a.data.photos) ? a.data.photos : [];
+    photos.forEach((p, i) => p && checkImage(a.file, p.file, `photo ${i + 1}`));
+    return {
+      id: a.slug,
+      title: core.cleanTitle(a.data.title),
+      message: core.cleanMessage(a.body),
+      posted: a.data.posted,
+      updated: a.data.updated || null,
+      showUntil: a.data.showUntil || null,
+      pinned: a.data.pinned === true,
+      hidden: a.data.hidden === true,
+      photos: photos.map((p) => ({ file: p && p.file, alt: core.cleanTitle(p && p.alt) })),
+      version: contentVersion(a.raw),
+    };
+  });
+
   if (problems.length) {
     throw new ContentError(`Content needs fixing before the site can be built:\n${problems.join('\n')}`);
   }
-  return { settings, about, programmes, ministries, gallery, community, events, prayers, sermons };
+  return { settings, about, programmes, ministries, gallery, community, events, prayers, sermons, announcements };
 }
 
 /** Split a block of text into paragraphs (blank line between paragraphs). */
@@ -178,4 +218,4 @@ function paragraphs(text) {
   return String(text || '').split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
 
-module.exports = { loadContent, paragraphs, ContentError, CONTENT, IMAGES };
+module.exports = { loadContent, paragraphs, contentVersion, ContentError, CONTENT, IMAGES };

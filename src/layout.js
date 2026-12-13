@@ -9,6 +9,7 @@ const { whatsappUrl, logo, KNOT_DEFS, knot } = require('./components');
 
 const NAV = [
   { href: 'index.html', label: 'Home', key: 'home' },
+  { href: 'announcements.html', label: 'Announcements', key: 'announcements' },
   { href: 'about.html', label: 'About', key: 'about' },
   { href: 'ministries.html', label: 'Ministries', key: 'ministries' },
   { href: 'programmes.html', label: 'Programmes', key: 'programmes' },
@@ -143,6 +144,11 @@ ${body}
 <dialog class="viewer" data-viewer aria-label="Picture viewer">
   <button class="viewer__close" type="button" data-viewer-close aria-label="Close picture">${icon('close')}</button>
   <img alt="" data-viewer-img>
+  <div class="viewer__nav" data-viewer-nav hidden>
+    <button type="button" data-viewer-prev aria-label="Previous picture">${icon('prev')}</button>
+    <span class="viewer__count" data-viewer-count aria-live="polite"></span>
+    <button type="button" data-viewer-next aria-label="Next picture">${icon('next')}</button>
+  </div>
   <p class="viewer__caption" data-viewer-caption></p>
 </dialog>
 </body>

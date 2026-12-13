@@ -4,7 +4,7 @@
 **Website:** https://goshenbiblelifeinternational.com
 **Written:** December 2026, when the website went live.
 
-You don't need to be technical to follow most of this guide. Parts 1 to 5 are for the Pastor.
+You don't need to be technical to follow most of this guide. Parts 1 to 5, and Part 11, are for the Pastor.
 Parts 6 to 10 are for handing over to someone new, and for whoever helps with the technical side.
 
 ---
@@ -21,6 +21,7 @@ Parts 6 to 10 are for handing over to someone new, and for whoever helps with th
 8. [The yearly calendar](#part-8-the-yearly-calendar)
 9. [Key facts](#part-9-key-facts)
 10. [Words explained](#part-10-words-explained)
+11. [Posting announcements from your phone](#part-11-posting-announcements-from-your-phone)
 
 ---
 
@@ -29,13 +30,19 @@ Parts 6 to 10 are for handing over to someone new, and for whoever helps with th
 **The website is like a printed noticeboard, not a machine.** Once it's published, it stays up by itself. It doesn't
 need updating every month to keep working, and there's no database or server that can break down.
 
-**Three accounts make it work, and the church owns all three:**
+**The one small machine is the announcements editor** (Part 11): the page where the Pastor posts announcements from
+his phone. If it ever stopped working, the website would carry on exactly as it is. Only posting would wait until
+it is fixed.
+
+**Four accounts make it work.** The church owns the first three. The fourth (GitHub) is in David's name for now, and
+can be moved to the church at any time (Part 6).
 
 | Account | What it does | If it stopped… |
 |---|---|---|
 | **GoDaddy** (the Pastor's account) | Holds the **name** goshenbiblelifeinternational.com | The name stops working. Nobody can find the site, even though it still exists. |
 | **Amazon Web Services, "AWS"** (account "Goshen Bible Life") | Stores the website and delivers it to visitors around the world, with the padlock (HTTPS) | The site goes offline. |
 | **The church Gmail** | Where AWS and GoDaddy send important emails, and how passwords are reset | You might miss a warning, or be unable to get back into an account. |
+| **GitHub** (David's account) | Keeps every version of the website safely, and publishes each change, including the Pastor's announcements | The website stays up as it is, but nothing new could be published. |
 
 **What it costs:**
 
@@ -43,6 +50,7 @@ need updating every month to keep working, and there's no database or server tha
   visits and 100 GB of data a month. The church's site uses a tiny part of that. Even if the site suddenly became
   very busy, the free plan **never charges extra**: at worst, the site could be delivered a little more slowly.
 - **The domain name: a yearly renewal at GoDaddy.** This is the only regular bill. GoDaddy shows the price before it renews.
+- **The announcements editor: $0 a month.** A church's use is far inside Amazon's free allowances.
 - **Gmail and GitHub: free.**
 
 A **budget alert** emails the church Gmail (and the person helping with the website) if AWS ever starts costing money.
@@ -117,6 +125,17 @@ site (about 15 minutes of work). It's also a good time to send any new service t
 | **GoDaddy: your domain has expired / renewal failed** | The website will stop working soon, or already has | Renew it in GoDaddy **straight away**. |
 | **GoDaddy: someone was invited to / removed from Delegate Access** | A helper's access to your GoDaddy account changed | Check it was expected. If not, remove the person (Part 6) and contact GoDaddy. |
 | **Any email asking you to "verify", "confirm your password" or "pay now" with a link** | Very likely a scam | Don't click. Go to the real website yourself, or ask your helper. |
+
+**Emails for the helper (about the announcements editor).** These go to the people listed for the editor, usually
+the helper and the church Gmail.
+
+| Email | What it means | What to do |
+|---|---|---|
+| **"AWS Notification - Subscription Confirmation"** | Amazon asks before sending editor emails to a new address | Click **Confirm subscription** once. |
+| **"Goshen website: Pastor - new announcement …"** (or change, take down, put back) | Someone posted or changed an announcement. The email shows what. | Nothing, unless it looks wrong. If it says **PLEASE CHECK** (a bank account number that isn't the church's), check with the Pastor straight away. |
+| **"Goshen editor: … has set up a phone"** | A setup link was used | Check it was expected. If not, remove that phone (README section 12). |
+| **"Goshen website: publishing failed"** | A change could not be published, so the website is still showing the previous version. Nothing is lost. | Open the link in the email (README section 10). |
+| **"ALARM: goshen-website-editor-…"** | The editor had several problems in an hour | The helper checks README section 12, "When something goes wrong". |
 
 ---
 
@@ -206,7 +225,8 @@ Work down this list and stop when you find the problem.
 
 | What you see | Likely cause | Fix |
 |---|---|---|
-| A page saying **AccessDenied** or the site's own "Page not found" on every page | The website files are missing from S3 | `npm run deploy` |
+| A page saying **AccessDenied** or the site's own "Page not found" on every page | The website files are missing from S3 | GitHub → **Actions** → **Publish the website** → **Run workflow** (or `npm run deploy`) |
+| New announcements or changes aren't appearing | Publishing failed or is switched off | GitHub → **Actions**: look at the latest run. See README sections 10 and 12. |
 | A browser warning about the **certificate / "Not secure"** | The certificate failed to renew, or DNS changed | In AWS: **Certificate Manager** (region **N. Virginia, us-east-1**) → check the certificate status. Then `terraform plan` in `infra/`: it will show any missing Route 53 validation records; `terraform apply` puts them back. |
 | Site works on goshenbiblelifeinternational.com but not on www. (or the other way round) | A Route 53 record was deleted | `terraform plan`, then `terraform apply` |
 | `terraform plan` lists changes nobody made through Terraform | Someone changed the hosting by hand in the AWS website | Find out what and why, then `terraform apply` to restore it |
@@ -214,7 +234,9 @@ Work down this list and stop when you find the problem.
 
 ### "I published a mistake"
 
-See README section 9: every version is saved on GitHub, and one command puts the previous version back.
+For an announcement: open it in the editor and tap **Take it off the website**, or **Earlier versions** to go back
+to how it was (Part 11). For anything else, see README section 9: every version is saved on GitHub, and one command
+puts the previous version back.
 
 ---
 
@@ -232,7 +254,8 @@ Do these in order. Don't remove the old helper until the new one has published a
 | 2 | Current helper | **Give them the code:** either add them on GitHub (the repository → **Settings** → **Collaborators** → **Add people**), or move the repository to their account or a church GitHub account (**Settings** → **General** → **Danger Zone** → **Transfer ownership**). |
 | 3 | New helper | **Set up their computer** by following **README section 4**, all of it. |
 | 4 | New helper | **Take over the budget alerts:** create `infra/terraform.tfvars` with **their** email and the church Gmail (README 4.6), then in `infra/` run `terraform plan`. It should show **only** the budget email list changing (1 to change). If so, run `terraform apply`. |
-| 5 | New helper | **Prove it works:** make a small content change, then `git commit`, `git push` and `npm run deploy`. Check the live site. |
+| 5 | New helper | **Prove it works:** make a small content change, then `git commit` and `git push` (pushing publishes it). Check the live site. |
+| 5a | New helper | **Take over the announcements editor:** put **their** email in `editor_alert_emails` in `infra/terraform.tfvars` and run `terraform apply`; set up their phone with `node tools/editor-admin.mjs invite "Name" --admin`; and change the Help number (`editor-admin.mjs help-number`). If the code moved to another GitHub account, make a new GitHub App there and store its key (README section 12, "Setting it up"). |
 | 6 | Pastor | **GoDaddy:** invite the new helper to **Delegate Access** if they need it (only needed to change nameservers, which is rare). GoDaddy → your name → **Account Settings** → **Delegate Access** → **Invite to Access** → choose **Products & Domains**. |
 | 7 | Pastor or new helper | **Remove the old helper:** see situation D below. |
 | 8 | New helper | **Optional:** the footer says "Website by Watling Web & Tech". Leave it, or change it in `src/layout.js` and republish. |
@@ -247,6 +270,9 @@ The website will **keep running on its own**, at $0 a month, for as long as:
 
 Content won't change, so events will gradually move to "Past programmes" (they do this by themselves), and the
 theme of the year will go out of date. That's all. Nothing breaks.
+
+The Pastor can still post announcements from his phone. (If nothing at all is posted for 60 days, GitHub pauses the
+nightly run that moves finished events to "past". They move again the next time anything is posted.)
 
 **The Pastor should still:** do the five things in Part 2, and read emails from AWS and GoDaddy (Part 3).
 When a helper is found, follow situation A.
@@ -266,6 +292,7 @@ It's best to do the setup on a video call with someone who has done it before. T
 | **GoDaddy** | Pastor: GoDaddy → your name → **Account Settings** → **Delegate Access** → find the person under people who can access your account → **Remove**. |
 | **GitHub** | If they were a collaborator: the repository → **Settings** → **Collaborators** → **Remove**. If the repository is in their account, ask them to transfer it first (situation A, step 2). |
 | **Budget alerts** | Done automatically when the new helper does situation A, step 4. To check: AWS → Billing and Cost Management → **Budgets** → `goshen-website-monthly-budget`. |
+| **The announcements editor** | Remove their phone: in the editor, **People** → **Remove**, or `node tools/editor-admin.mjs remove <id>`. Their email stops when the new helper does situation A, step 5a. |
 | **The departing person** | Should run `aws logout --profile goshen` on their computer and delete their `infra/terraform.tfvars`. |
 
 ### E. Moving the website to another company entirely
@@ -329,8 +356,10 @@ The Pastor's earlier step-by-step guide ("Goshen website setup guide", with pict
 
 - **Public (fine):** the website code on GitHub, and everything on the website itself (times, phone numbers, the
   giving account for donations, photos).
+- **Public, and worth remembering:** announcements and their photos are kept in the code's history on GitHub, even
+  after they are taken off the website. So only post what is fine to be public for good.
 - **Never public:** passwords, MFA codes, access keys, the `terraform.tfvars` file, the original CAC certificate with
-  the tax number, anyone's home address, private photos.
+  the tax number, anyone's home address, private photos, setup links for the editor, the editor's GitHub App key.
 
 ---
 
@@ -343,8 +372,8 @@ The Pastor's earlier step-by-step guide ("Goshen website setup guide", with pict
 | **Before each major event** | Send the flyer and details 1–2 weeks ahead, so it's on the website in time | Pastor or church office |
 | **When the domain renewal email comes** | Check auto-renew is on and the GoDaddy card is valid | Pastor |
 | **When a bank card changes** | Update it in **both** GoDaddy and AWS | Pastor |
-| **When changing phone** | Move the AWS passkey to the new phone first (Part 7) | Pastor, with helper |
-| **Every 6–12 months** | In the site folder: `git pull`, `npm install`, `npm test`, `npm audit` (should report 0 vulnerabilities). In `infra/`: `terraform plan`, which should say "No changes". Check the budget alert still lists the right people. | Helper |
+| **When changing phone** | Move the AWS passkey to the new phone first (Part 7). Ask the helper for a new setup link for the announcements editor, and have the old phone removed. | Pastor, with helper |
+| **Every 6–12 months** | In the site folder: `git pull`, `npm install`, `npm test`, `npm audit` (should report 0 vulnerabilities). In `infra/`: `terraform plan`, which should say "No changes". Check the budget alert still lists the right people. Run `node tools/editor-admin.mjs people` and remove phones nobody uses. | Helper |
 | **When a helper changes** | Part 6 | Pastor and helpers |
 
 ### Sending new words or pictures for the website
@@ -352,6 +381,7 @@ The Pastor's earlier step-by-step guide ("Goshen website setup guide", with pict
 Most visitors read the website on a phone. Long pages on a small screen mean a lot of scrolling, and people stop
 reading. So:
 
+- **Announcements you can post yourself** (Part 11). Everything below is for the other pages, which the helper updates.
 - **Short first, more behind a button.** A profile or story shows two or three sentences. The rest is folded away
   behind a "Read more" button for anyone who wants it. Send the full text; the helper will shorten it and send it
   back for you to check.
@@ -386,6 +416,14 @@ Keep this for reference. None of it is secret.
 | AWS CLI profile name used by the tools | `goshen` |
 | Code | github.com/DavidAdesina/goshen-website |
 | Email shown on the website | goshenbiblelifeinternational@gmail.com |
+| Announcements editor | https://goshenbiblelifeinternational.com/editor |
+| The editor's server | Lambda function `goshen-website-editor` (London), its log in CloudWatch: `/aws/lambda/goshen-website-editor` |
+| The editor's list of phones | DynamoDB table `goshen-website-editor` (London) |
+| The editor's emails | SNS topic `goshen-website-editor` (London) |
+| The editor's GitHub key | SSM Parameter Store: `/goshen-website/editor/github-app` (London), set with `tools/editor-admin.mjs github-key` |
+| The editor's GitHub App | "Goshen announcements", installed on the code's repository only |
+| Automatic publishing | GitHub Actions workflow "Publish the website" (`.github/workflows/publish.yml`): on every change, and every night at 00:05 Lagos time |
+| GitHub's AWS role | IAM role `goshen-website-github-deploy` (can only upload the site and clear CloudFront's cache) |
 | Built | December 2026 by Watling Web & Tech (David Adesina) |
 
 ---
@@ -415,3 +453,62 @@ Keep this for reference. None of it is secret.
 | **Commit / push** | Save a version of the code / send it to GitHub. |
 | **Build / deploy (publish)** | Turn the content files into web pages / upload them to the live website. |
 | **Delegate Access** | GoDaddy's way of letting a helper manage the domain without the Pastor's password. |
+| **Announcements editor** | The page (goshenbiblelifeinternational.com/editor) where the Pastor writes announcements on his phone. |
+| **Setup link** | A one-time link that lets one phone use the announcements editor. It works once, for 7 days. |
+| **Lambda (function)** | A small program Amazon runs only when it is needed. The editor's server is one. |
+| **DynamoDB** | Amazon's simple database. The editor keeps its list of phones in it. |
+| **SNS** | Amazon's email-sending service. Sends the editor's emails. |
+| **SSM Parameter Store** | Amazon's safe place for a secret setting, here the GitHub App's key. |
+| **GitHub Actions / workflow** | GitHub's automatic helper. Here it builds, checks and publishes the website after every change. |
+| **GitHub App** | A limited login for a program. The editor uses one that can only change this website's files. |
+| **Pull** | Fetch the latest version from GitHub (including the Pastor's announcements) before working. |
+
+---
+
+## Part 11: Posting announcements from your phone
+
+You can put announcements on the website yourself, from your phone. Nobody else needs to be involved. They appear on
+the **Announcements** page, and the newest ones show on the front page too.
+
+### Setting up your phone (once)
+
+1. David sends you a **setup link** on WhatsApp.
+2. Tap it on your phone. It opens in your web browser and says the phone is set up.
+3. Follow the **Home screen** steps on the same screen (they are also on the editor's **Help** screen). After that,
+   the editor has its own icon, like an app.
+
+A setup link works once, on one phone, for 7 days. If you change phones, ask David for a new link.
+Never forward a setup link to anyone else.
+
+### Posting an announcement
+
+1. Open the editor. Tap **Write a new announcement**.
+2. Write a short heading, then your message. The **B** and **I** buttons above the message make words bold or slanted.
+3. Add photos if you like, or none. Any photo from your phone or WhatsApp is fine, whatever its size.
+   The editor shrinks it and removes hidden details, such as where the photo was taken.
+4. Choose how long it should show: 1, 2 or 4 weeks, a date you choose, or until you take it down.
+   Tick **Keep it at the top** for important news.
+5. Check how it looks (you can see it as on a phone or a computer), then tap **Put it on the website**.
+   It appears within about 2 to 4 minutes.
+
+### Changing your mind
+
+- **Change it:** tap the announcement on the start screen, then **Change it**, then **Save the changes**.
+- **Take it down:** tap it, then **Take it off the website**. You can put it back later.
+- **Undo:** tap it, then **Undo the last change**, or **Earlier versions** to choose an older one.
+- **Share it:** tap it, then **Share it on WhatsApp**.
+
+### Good to know
+
+- **You can't break the website.** The editor checks everything before it goes up. If something is wrong, it tells
+  you in plain words and nothing changes on the website.
+- **Your writing is saved on the phone as you go**, even if you lose signal or the page closes. When you have signal
+  again, open the editor and tap **Carry on**.
+- **Want to try it first?** On the Help screen, tap **Practise**. It works just like the real thing, but nothing goes
+  on the website.
+- **If David changes the same announcement at the same time,** the editor tells you and asks which version the website
+  should show. Nothing is lost.
+- **Keep it public-friendly.** Everything posted is public, and stays in the website's history even after it is taken
+  down. Don't post bank details other than the church's giving account, private phone numbers, home addresses, or
+  photos of children without their parents' agreement.
+- **Need help?** On the Help screen, tap the WhatsApp button to message David.

@@ -1,0 +1,76 @@
+# Publishes the website whenever main changes: David pushing from his laptop, or the Pastor
+# posting from the announcements editor (which saves straight to main). Also runs every night at
+# 00:05 Lagos time, so finished events and announcements move to "past" by themselves.
+#
+# It signs in to AWS without any stored keys (GitHub's OpenID Connect sign-in, infra/github-actions.tf),
+# and can only upload the site and clear CloudFront's cache.
+#
+# Repository variables it needs (GitHub -> Settings -> Secrets and variables -> Actions -> Variables),
+# all from `terraform output` in infra/ (see deploy/README.md):
+#   AWS_DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID, ALERT_TOPIC_ARN
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '5 23 * * *'   # 23:05 UTC = 00:05 in Lagos (West Africa Time, no summer time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write          # lets this run sign in to AWS as the deploy role
+
+# One publish at a time. A newer one waits for the running one instead of stopping it half way.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Sign in to AWS (Goshen account, deploy role only)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-west-2
+
+      - name: Install
+        run: npm ci
+
+      - name: Test (automatic checks, build, site checks)
+        run: npm test
+
+      - name: Publish
+        run: node deploy/deploy.mjs --ci
+        env:
+          SITE_BUCKET: ${{ vars.SITE_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+
+      - name: Email David if publishing failed
+        if: failure()
+        env:
+          TOPIC: ${{ vars.ALERT_TOPIC_ARN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WHY: ${{ github.event_name }}
+          COMMIT: ${{ github.event.head_commit.message }}
+        run: |
+          aws sns publish --topic-arn "$TOPIC" --subject "Goshen website: publishing failed" --message "The website could not be published, so it is still showing the previous version. Nothing was lost: every change is safe on GitHub.
+
+          What started it: $WHY
+          Latest change: $COMMIT
+
+          What went wrong (the red step): $RUN_URL
+
+          If an announcement file was edited by hand, its problem is listed there. Fix it and push, or ask for help." || true

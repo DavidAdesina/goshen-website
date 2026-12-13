@@ -4,8 +4,10 @@ const { html } = require('../lib/html');
 const { paragraphs } = require('../lib/content');
 const { formatRange } = require('../lib/dates');
 const { icon } = require('../icons');
-const { hero, button, whatsappUrl, picture, zoomable, eventCard, sectionHead, weave, logo, glory, beads, eyebrowTag, ornament } = require('../components');
+const { hero, heroNotice, button, whatsappUrl, picture, zoomable, eventCard, sectionHead, weave, logo, glory, beads, eyebrowTag, ornament } = require('../components');
 const { image } = require('../lib/images');
+const { homeItem } = require('./announcements');
+const core = require('../lib/announcements-core');
 
 /**
  * Home banner, "photo" style: the worship photo on the right behind a slanted edge
@@ -13,7 +15,7 @@ const { image } = require('../lib/images');
  * Motion: the photo drifts slowly closer, a band of warm light passes over it now and then,
  * and specks of gold light float over the panel.
  */
-function photoHero(s, actions) {
+function photoHero(s, actions, notice = '') {
   const img = image(s.homePhoto);
   const words = ['Goshen', 'Bible', 'Life'].map((w) => html`<span class="word">${w}</span> `);
   return html`
@@ -26,6 +28,7 @@ function photoHero(s, actions) {
     <div class="photo-hero__edge" aria-hidden="true"></div>
     <canvas class="hero__fx" data-fx="motes" aria-hidden="true"></canvas>
     <div class="hero__inner">
+      ${notice}
       <div class="hero__crest">
         ${glory('glory--crest')}
         ${beads()}
@@ -41,25 +44,49 @@ function photoHero(s, actions) {
 
 const DAY_NUMBER = { Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6 };
 
-module.exports = function home({ settings: s, about, programmes, ministries, upcoming, past, library }) {
+/**
+ * Announcements on the home page: up to three, just under the banner, only while there are some.
+ * The browser removes any whose "show until" date has passed (site.js), and the whole section
+ * if none are left, even before the site is next rebuilt.
+ */
+function announcementsBand(current, today) {
+  if (!current.length) return '';
+  const shown = current.slice(0, core.LIMITS.homeItems);
+  return html`
+  <section class="band band--cloud ann-band" aria-labelledby="ann-title" data-ann-band>
+    <div class="wrap">
+      <div class="ann-band__head">
+        <h2 id="ann-title">${icon('megaphone')}<span>Announcements</span></h2>
+        <a class="link-more" href="announcements.html">${current.length > shown.length ? `See all ${current.length}` : 'See them all'} ${icon('arrow')}</a>
+      </div>
+      <ul class="ann-list" data-ann-list>${shown.map((a) => homeItem(a, today))}</ul>
+    </div>
+  </section>`;
+}
+
+module.exports = function home({ settings: s, about, programmes, ministries, upcoming, past, library, announcements, today }) {
   const root = '';
   const wa = whatsappUrl(s.contact.whatsapp, 'Hello Goshen Bible Life, I would like to worship with you this Sunday.');
   const feature = upcoming[0] || past[0];
   const welcome = paragraphs(about.welcome.body);
   const style = s.homeStyle || 'photo'; // switch in content/settings.yml
   const classic = style === 'classic';
+  const current = announcements ? announcements.current : [];
+  const notice = heroNotice(current[0], today, root);
 
   const join = button('programmes.html', 'Join us this Sunday', { iconName: 'calendar' });
   return html`
-  ${style === 'photo' ? photoHero(s, [join, button(wa, 'WhatsApp us', { kind: 'whatsapp', iconName: 'whatsapp', external: true })]) : hero({
+  ${style === 'photo' ? photoHero(s, [join, button(wa, 'WhatsApp us', { kind: 'whatsapp', iconName: 'whatsapp', external: true })], notice) : hero({
     name: classic ? 'home-classic' : 'home', fx: classic ? 'motes' : 'confetti', root, size: 'hero--tall',
     title: 'Goshen Bible Life',
     lead: `International Gospel Ministry, Osogbo. ${s.strapline}.`,
+    notice,
     actions: [
       button('programmes.html', 'Join us this Sunday', { iconName: 'calendar' }),
       button(wa, 'WhatsApp us', { kind: classic ? 'light' : 'whatsapp', iconName: 'whatsapp', external: true }),
     ],
   })}
+  ${announcementsBand(current, today)}
 
   <section class="band band--white times" aria-labelledby="times-title">
     <div class="wrap">

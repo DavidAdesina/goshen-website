@@ -1,0 +1,136 @@
+/*
+  ANNOUNCEMENTS: the "Latest" link in the home banner, the list on the home page, the Announcements
+  page, each announcement's own page, and the photo albums. The Pastor's editor loads this same
+  stylesheet for its preview, so the preview matches the website exactly.
+
+  Phones first: one column, large text (18px), big tap targets. Wider screens only get more room.
+  Photo layouts are chosen automatically from the photos' shapes (src/lib/announcements-core.js).
+*/
+
+.hero--announcements { --sky: #2148e0; --sky-ink: var(--white); }
+
+/* ── "Latest announcement" link at the top of the home banner ── */
+.hero__notice { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 0 0 22px; padding: 5px 16px 5px 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 226, 138, .75); color: var(--white); font-weight: 700; text-decoration: none;
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, .7); animation: fade-up .8s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.hero__notice:hover { background: rgba(255, 255, 255, .26); }
+.hero__notice-tag { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px;
+  background: var(--gold); color: var(--ink); font-size: 13.5px; text-transform: uppercase; letter-spacing: .05em; }
+.hero__notice-tag .icon { width: 18px; height: 18px; }
+.hero__notice-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.hero__notice > .icon { flex: none; width: 18px; height: 18px; color: var(--gold); }
+.hero--home .hero__notice { color: var(--indigo); background: rgba(255, 255, 255, .78); }
+.hero--home .hero__notice > .icon { color: var(--indigo); }
+.hero--photo .hero__inner > .hero__notice { max-width: min(560px, 100%); }
+@media (max-width: 960px) { .hero__notice { margin-bottom: 18px; } }
+
+/* ── Home page list ── */
+.ann-band { padding-block: clamp(28px, 4.5vw, 56px); }
+.ann-band__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
+.ann-band__head h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(26px, 3vw, 36px); color: var(--indigo); }
+.ann-band__head h2 .icon { width: 46px; height: 46px; padding: 9px; border-radius: 50%; background: var(--gold); color: var(--ink); }
+.link-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: var(--indigo); }
+.ann-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.ann-item__link { display: flex; gap: 14px; align-items: flex-start; height: 100%; padding: 12px; border-radius: var(--radius); background: var(--white); color: var(--ink);
+  text-decoration: none; box-shadow: var(--shadow); border: 1px solid rgba(29, 59, 209, .1); transition: transform .2s ease, box-shadow .2s ease; }
+.ann-item__link:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+.ann-item__thumb { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; background: var(--cloud); }
+.ann-item__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ann-item__thumb--icon { background: var(--indigo); background-image: var(--glory); color: var(--gold); }
+.ann-item__thumb--icon .icon { width: 40px; height: 40px; }
+.ann-item__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ann-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.ann-item__title { font: 800 19px/1.25 var(--display); color: var(--indigo); overflow-wrap: anywhere; }
+.ann-item__words { font-size: 15.5px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* Labels */
+.ann__tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.ann__tag--new { background: var(--flame); color: var(--white); }
+.ann__tag--top { background: var(--gold); color: var(--ink); }
+
+/* ── Announcements page and each announcement's own page ── */
+.ann-wrap { max-width: 780px; }
+.anns { display: grid; gap: 22px; }
+.ann { container-type: inline-size; background: var(--white); color: var(--ink); border-radius: var(--radius-lg); padding: clamp(18px, 3.4vw, 30px);
+  box-shadow: var(--shadow); scroll-margin-top: 120px; }
+.band--white .ann { box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.ann--pinned { box-shadow: 0 0 0 3px var(--gold), var(--shadow) !important; }
+.ann:target { box-shadow: 0 0 0 3px var(--flame), var(--shadow); }
+.ann__head { margin-bottom: 12px; }
+.ann__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.ann__updated { font-weight: 400; }
+.ann__title { margin: 0; font-size: clamp(24px, 3.2vw, 30px); line-height: 1.15; color: var(--indigo); overflow-wrap: anywhere; }
+.ann__title a { text-decoration: none; }
+.ann__title a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.ann__text { font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
+.ann__text p { margin: 0 0 .85em; }
+.ann__text p:last-child { margin-bottom: 0; }
+.ann__text a { color: var(--indigo); font-weight: 700; }
+.ann__text del { opacity: .7; }
+.ann__more { margin-top: 4px; }
+.ann__more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--indigo); color: var(--white);
+  font-weight: 700; cursor: pointer; list-style: none; }
+.ann__more summary::-webkit-details-marker { display: none; }
+.ann__more summary::after { content: '+'; font-size: 22px; line-height: 1; }
+.ann__more[open] summary { margin-bottom: 12px; background: var(--cloud); color: var(--indigo); }
+.ann__more[open] summary span { font-size: 0; }
+.ann__more[open] summary span::before { content: 'Show less'; font-size: 16px; }
+.ann__more[open] summary::after { content: '\2212'; }
+.ann__more summary:hover { background: var(--gold); color: var(--ink); }
+.ann__share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.ann__old { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--sun); border-left: 5px solid var(--gold); font-weight: 700; }
+.ann--page .ann__text { font-size: 19px; }
+
+.ann-earlier { display: grid; gap: 8px; }
+.ann-earlier a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; min-height: 52px; padding: 12px 18px;
+  border-radius: 14px; background: var(--cloud); text-decoration: none; }
+.ann-earlier a:hover { background: var(--gold-soft); }
+.ann-earlier strong { color: var(--indigo); overflow-wrap: anywhere; }
+.ann-earlier span { color: var(--muted); font-size: 15px; }
+
+/* ── Photo albums (layout chosen automatically from the photos' shapes) ── */
+.album { display: grid; gap: 6px; margin-top: 16px; border-radius: var(--radius); overflow: hidden; }
+.album__item { position: relative; display: block; overflow: hidden; background: var(--cloud); }
+.album__item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.album__item:hover img { transform: scale(1.03); }
+.album__item:focus-visible { outline-offset: -4px; }
+
+/* One photo: the whole picture, never cropped, but never taller than the screen */
+.album--one .album__item { display: flex; justify-content: center; }
+.album--one .album__item img { width: auto; max-width: 100%; height: auto; max-height: min(82vh, 960px); object-fit: contain; }
+.album--one .album__item:hover img { transform: none; }
+/* A very tall picture (e.g. a long screenshot): show the top, tap for the whole picture */
+.album--tall .album__item { aspect-ratio: 9 / 16; max-height: 82vh; width: 100%; }
+.album--tall .album__item img { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 50% 0; }
+.album__whole { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 12px 14px; text-align: center; font-weight: 700; color: var(--white);
+  background: linear-gradient(rgba(7, 11, 51, 0), rgba(7, 11, 51, .85)); }
+
+/* Two or more: neat tiles, two across */
+.album--two, .album--three, .album--four, .album--many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.album--3x4 .album__item { aspect-ratio: 3 / 4; }
+.album--4x5 .album__item { aspect-ratio: 4 / 5; }
+.album--1x1 .album__item { aspect-ratio: 1; }
+.album--4x3 .album__item { aspect-ratio: 4 / 3; }
+.album--3x2 .album__item { aspect-ratio: 3 / 2; }
+/* Three: the first one large across the top */
+.album--three .album__item:first-child { grid-column: 1 / -1; aspect-ratio: auto; }
+.album--three .album__item:first-child img { height: auto; max-height: min(70vh, 760px); object-fit: contain; }
+.album--lead-tall .album__item:first-child { aspect-ratio: 4 / 5; }
+.album--lead-tall .album__item:first-child img { height: 100%; max-height: none; object-fit: cover; object-position: 50% 0; }
+.album--lead-wide .album__item:first-child { aspect-ratio: 2 / 1; }
+.album--lead-wide .album__item:first-child img { height: 100%; max-height: none; object-fit: cover; }
+/* "+3 more" on the last tile */
+.album__more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(7, 11, 51, .58);
+  color: var(--white); font: 800 clamp(30px, 7vw, 46px)/1 var(--display); }
+/* All photos on the announcement's own page: three across when there's room */
+@container (min-width: 620px) {
+  .album--all { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── Picture viewer: moving between the photos of one announcement ── */
+.viewer__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 0; }
+.viewer__nav[hidden] { display: none; }
+.viewer__nav button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--gold); color: var(--ink); cursor: pointer; }
+.viewer__nav button .icon { width: 26px; height: 26px; }
+.viewer__count { font-weight: 700; }

@@ -8,6 +8,7 @@ const { image } = require('./lib/images');
 const { formatRange, parts } = require('./lib/dates');
 const { icon } = require('./icons');
 const { scene } = require('./scenes');
+const core = require('./lib/announcements-core');
 
 /**
  * Solomon's knot (ìbó): two loops woven over and under each other. Found all through Yoruba
@@ -47,7 +48,7 @@ function glory(cls = '') {
 }
 
 /** The illustrated banner at the top of a page. Title words fade up one after another. */
-function hero({ name, title, lead, root, actions = [], fx = '', size = '' }) {
+function hero({ name, title, lead, root, actions = [], fx = '', size = '', notice = '' }) {
   const words = title.split(' ').map((w) => html`<span class="word">${w}</span> `);
   return html`
   <section class="hero hero--${name} ${size}" data-scene="${name}">
@@ -55,6 +56,7 @@ function hero({ name, title, lead, root, actions = [], fx = '', size = '' }) {
     ${glory('glory--scene')}
     ${fx ? html`<canvas class="hero__fx" data-fx="${fx}" aria-hidden="true"></canvas>` : ''}
     <div class="hero__inner">
+      ${notice}
       <h1 class="hero__title">${words}</h1>
       ${lead ? html`<p class="hero__lead">${lead}</p>` : ''}
       ${actions.length ? html`<div class="hero__actions">${actions}</div>` : ''}
@@ -96,6 +98,19 @@ function zoomable(rel, alt, opts = {}) {
   const img = image(rel);
   return html`<a class="zoom" href="${(opts.root || '') + img.full}" data-zoom data-caption="${alt}">
     ${picture(rel, alt, opts)}<span class="zoom__hint">${icon('expand')}<span class="sr">Enlarge picture</span></span></a>`;
+}
+
+/**
+ * The small "Latest announcement" link at the very top of the home banner, so phone visitors see
+ * there is news before they scroll. The browser hides it by itself once the announcement's
+ * "show until" date has passed (site.js), even if the site hasn't been rebuilt yet.
+ */
+function heroNotice(a, today, root = '') {
+  if (!a) return '';
+  const fresh = core.isNew(a, today);
+  const newUntil = core.addDays(a.posted, core.LIMITS.newDays - 1);
+  return html`<a class="hero__notice" href="${root}announcements.html#${a.id}" data-until="${a.showUntil || ''}" data-posted="${a.posted}">
+    <span class="hero__notice-tag">${icon('megaphone')}<span${fresh ? html` data-new-until="${newUntil}" data-old-text="Latest"` : ''}>${fresh ? 'New' : 'Latest'}</span></span><span class="hero__notice-text">${a.title}</span>${icon('arrow')}</a>`;
 }
 
 /** Bible verse block. */
@@ -158,4 +173,4 @@ function ornament(extra = '') {
   return html`<div class="ornament ${extra}" aria-hidden="true"><span></span>${knot()}<span></span></div>`;
 }
 
-module.exports = { knot, KNOT_DEFS, beads, glory, eyebrowTag, ornament, logo, hero, weave, button, whatsappUrl, picture, zoomable, scripture, eventCard, sectionHead, dateBadge };
+module.exports = { knot, KNOT_DEFS, beads, glory, eyebrowTag, ornament, logo, hero, heroNotice, weave, button, whatsappUrl, picture, zoomable, scripture, eventCard, sectionHead, dateBadge };

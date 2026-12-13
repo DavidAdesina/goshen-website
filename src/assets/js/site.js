@@ -56,7 +56,7 @@
       if (e.key === 'Escape' && root.classList.contains('menu-open')) { setOpen(false); btn.focus(); }
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setOpen(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1240) setOpen(false); });
   });
 
   /* ── Sections fade in as they scroll into view (only those not already on screen) ── */
@@ -170,25 +170,107 @@
     if (empty) empty.hidden = upcoming.children.length > 0;
   });
 
-  /* ── Picture viewer: tap a flyer to see it full size ── */
+  /* ── Announcements whose "show until" date has passed: take them off the lists by themselves ──
+     (The site is also rebuilt every night, but this means an old notice never lingers in the meantime.) */
+  safe('announcements', function () {
+    var today = lagosNow().date;
+    var earlier = $('[data-ann-earlier]');
+    $all('[data-until]').forEach(function (el) {
+      var until = el.getAttribute('data-until');
+      if (!until || until >= today) return;
+      if (el.classList.contains('ann') && el.closest('[data-ann-current]')) {
+        var title = $('.ann__title', el);
+        var time = $('time', el);
+        if (earlier && title) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          var strong = document.createElement('strong');
+          var span = document.createElement('span');
+          var link = $('a', title);
+          a.href = link ? link.getAttribute('href') : '#' + el.id;
+          strong.textContent = title.textContent;
+          span.textContent = time ? time.textContent : '';
+          a.appendChild(strong); a.appendChild(span); li.appendChild(a);
+          earlier.insertBefore(li, earlier.firstChild);
+        }
+        el.parentNode.removeChild(el);
+      } else if (el.classList.contains('ann')) {
+        // On the announcement's own page: keep it, but say it may be out of date.
+        if (!$('.ann__old', el)) {
+          var note = document.createElement('p');
+          note.className = 'ann__old';
+          note.textContent = 'This announcement may be out of date.';
+          el.insertBefore(note, el.firstChild);
+        }
+      } else {
+        el.hidden = true; // the home page list and the banner link
+      }
+    });
+    $all('[data-new-until]').forEach(function (tag) {
+      if (tag.getAttribute('data-new-until') >= today) return;
+      var old = tag.getAttribute('data-old-text');
+      if (old) tag.textContent = old; else tag.parentNode.removeChild(tag);
+    });
+    var list = $('[data-ann-list]');
+    if (list && !$all('.ann-item', list).some(function (li) { return !li.hidden; })) $('[data-ann-band]').hidden = true;
+    var current = $('[data-ann-current]');
+    var empty = $('[data-ann-empty]');
+    if (current && empty) empty.hidden = $all('.ann', current).length > 0;
+    var earlierBand = $('[data-ann-earlier-band]');
+    if (earlierBand && earlier && earlier.children.length) earlierBand.hidden = false;
+  });
+
+  /* ── Picture viewer: tap a flyer to see it full size; swipe between an announcement's photos ── */
   safe('viewer', function () {
     var dialog = $('[data-viewer]');
     if (!dialog || typeof dialog.showModal !== 'function') return; // old browsers just open the picture
     var img = $('[data-viewer-img]', dialog);
     var caption = $('[data-viewer-caption]', dialog);
+    var nav = $('[data-viewer-nav]', dialog);
+    var count = $('[data-viewer-count]', dialog);
     var lastLink = null;
+    var items = [];
+    var index = 0;
+    function show(i) {
+      index = (i + items.length) % items.length;
+      var link = items[index];
+      img.src = link.getAttribute('data-full') || link.getAttribute('href');
+      img.alt = link.getAttribute('data-caption') || '';
+      caption.textContent = link.getAttribute('data-caption') || '';
+      if (nav) {
+        nav.hidden = items.length < 2;
+        count.textContent = (index + 1) + ' of ' + items.length;
+      }
+    }
     document.addEventListener('click', function (e) {
       var link = e.target.closest('[data-zoom]');
       if (!link) return;
       e.preventDefault();
       lastLink = link;
-      img.src = link.getAttribute('href');
-      img.alt = link.getAttribute('data-caption') || '';
-      caption.textContent = link.getAttribute('data-caption') || '';
+      var album = link.closest('[data-album]');
+      items = album ? $all('[data-zoom]', album) : [link];
+      show(items.indexOf(link));
       dialog.showModal();
     });
     function close() { dialog.close(); }
     $('[data-viewer-close]', dialog).addEventListener('click', close);
+    if (nav) {
+      $('[data-viewer-prev]', nav).addEventListener('click', function () { show(index - 1); });
+      $('[data-viewer-next]', nav).addEventListener('click', function () { show(index + 1); });
+    }
+    dialog.addEventListener('keydown', function (e) {
+      if (items.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+    var startX = null;
+    img.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    img.addEventListener('pointerup', function (e) {
+      if (startX === null || items.length < 2) return;
+      var dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
     dialog.addEventListener('click', function (e) { if (e.target === dialog) close(); });
     dialog.addEventListener('close', function () { img.removeAttribute('src'); if (lastLink) lastLink.focus(); });
   });

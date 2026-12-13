@@ -16,6 +16,18 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
+# For the announcements editor's server (/api/*): never cached, and everything the phone sends
+# (its key, the photo, the fingerprint AWS needs to sign the request) passed on, except the
+# website's own address (a Lambda function address must receive its own). Both are AWS-managed
+# policies, which the Free plan allows.
+data "aws_cloudfront_cache_policy" "caching_disabled" {
+  name = "Managed-CachingDisabled"
+}
+
+data "aws_cloudfront_origin_request_policy" "all_viewer_except_host" {
+  name = "Managed-AllViewerExceptHostHeader"
+}
+
 # --- Viewer request: www -> apex, and tidy URLs ---
 #
 # 1. Anything arriving on www.goshenbiblelifeinternational.com gets a 301 to
@@ -120,6 +132,47 @@ resource "aws_cloudfront_distribution" "site" {
     origin_access_control_id = aws_cloudfront_origin_access_control.site.id
   }
 
+  # The announcements editor's server (editor.tf).
+  origin {
+    domain_name              = trimsuffix(trimprefix(aws_lambda_function_url.editor.function_url, "https://"), "/")
+    origin_id                = "editor-api"
+    origin_access_control_id = var.editor_origin_check == "iam" ? aws_cloudfront_origin_access_control.editor[0].id : null
+
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+      origin_read_timeout    = 60 # saving to GitHub can take a while on a busy day
+    }
+
+    dynamic "custom_header" {
+      for_each = var.editor_origin_check == "header" ? [1] : []
+      content {
+        name  = "x-origin-verify"
+        value = random_password.editor_origin.result
+      }
+    }
+  }
+
+  # /api/* goes to the editor's server. No viewer-request function here: it would add ".html" to
+  # addresses like /api/editor/announcements. The security headers are still added.
+  ordered_cache_behavior {
+    path_pattern             = "/api/*"
+    allowed_methods          = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    cached_methods           = ["GET", "HEAD"]
+    target_origin_id         = "editor-api"
+    viewer_protocol_policy   = "https-only"
+    compress                 = true
+    cache_policy_id          = data.aws_cloudfront_cache_policy.caching_disabled.id
+    origin_request_policy_id = data.aws_cloudfront_origin_request_policy.all_viewer_except_host.id
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.viewer_response.arn
+    }
+  }
+
   default_cache_behavior {
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
@@ -140,7 +193,8 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   # The bucket is private and CloudFront can't list it, so S3 answers a
-  # missing file with 403, not 404. Both are turned into the site's own
+  # missing file with 403, not 404. (These apply to /api/* too, so the editor's server never
+  # answers 403 or 404: see api/app.js.) Both are turned into the site's own
   # "page not found" page with a real 404 status. error_caching_min_ttl
   # keeps a typo'd URL from being cached as missing for long.
   custom_error_response {

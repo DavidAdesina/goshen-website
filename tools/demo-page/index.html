@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo control panel | Goshen announcements</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demo/demo.css">
+<script src="/demo/demo.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Announcements demo: control panel</h1>
+  <p>Everything here runs on this computer only. Nothing reaches the real website, GitHub or AWS.</p>
+  <p class="links"><a href="/" target="_blank" rel="noopener">Open the website</a> <a href="/announcements" target="_blank" rel="noopener">Announcements page</a> <a href="/editor" target="_blank" rel="noopener">Open the editor</a></p>
+</header>
+<main>
+  <section>
+    <h2>Set up a phone</h2>
+    <p>Each link works once. Open it in a phone-sized browser window (or on a phone on the same Wi-Fi, replacing "localhost" with this computer's address).</p>
+    <div class="row">
+      <input id="invite-name" value="Pastor" aria-label="Name">
+      <select id="invite-role" aria-label="Role"><option value="poster">Can post</option><option value="admin">Can post and add people</option></select>
+      <button data-action="invite">Make a setup link</button>
+    </div>
+    <p id="invite-out" class="out"></p>
+  </section>
+
+  <section>
+    <h2>Be David at the same time</h2>
+    <div class="row">
+      <button data-action="davidEditsNewest">David changes the newest announcement (on his computer)</button>
+      <button data-action="davidPushesOther">David pushes a change to another file</button>
+      <button data-action="raceNextSave">Make the next save collide with a push from David</button>
+      <button data-action="examples">Add 4 EXAMPLE announcements with photos</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Make things go wrong</h2>
+    <div class="row">
+      <button data-action="githubDown" data-on="1">GitHub goes down</button>
+      <button data-action="githubDown" data-on="0">GitHub comes back</button>
+      <button data-action="offline" data-on="1">Phone loses the server</button>
+      <button data-action="offline" data-on="0">Phone gets it back</button>
+      <button data-action="dropReply" data-n="1">Next save arrives, but the answer is lost</button>
+    </div>
+    <div class="row">
+      <button data-action="slow" data-ms="6000">Very slow internet (6s per request)</button>
+      <button data-action="slow" data-ms="0">Normal speed</button>
+      <button data-action="failBuilds" data-n="1">Next website build fails</button>
+      <button data-action="deployDelay" data-seconds="180">Realistic publishing time (3 minutes)</button>
+      <button data-action="deployDelay" data-seconds="4">Quick publishing (demo)</button>
+    </div>
+    <div class="row">
+      <label for="today">Pretend today is</label> <input id="today" type="date">
+      <button data-action="today">Use this date</button>
+      <button data-action="today" data-clear="1">Use the real date</button>
+      <button data-action="rebuild">Rebuild the website now</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is happening</h2>
+    <div id="state" class="grid"></div>
+  </section>
+
+  <section>
+    <h2>Start again</h2>
+    <button data-action="reset" class="danger">Reset everything (fresh copy, all phones signed out)</button>
+  </section>
+  <p id="message" role="status" class="message"></p>
+</main>
+</body>
+</html>

@@ -16,5 +16,15 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.69" # 6.69 or newer, but not 7.0
     }
+    # Packs the announcements editor's server (api/) into a zip for Lambda (editor.tf).
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.7"
+    }
+    # Makes the secret CloudFront sends to the editor's server, if the fallback check is used (editor.tf).
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7"
+    }
   }
 }
