@@ -37,12 +37,12 @@ const ASSETS = path.join(ROOT, 'src', 'assets');
 // CSS files are joined in this order into one stylesheet (fewer downloads on slow connections).
 const CSS_FILES = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'scenes.css', 'pages.css', 'royal.css'];
 const FONT_FILES = [
-  ['@fontsource/fraunces/files/fraunces-latin-800-normal.woff2'],
-  ['@fontsource/fraunces/files/fraunces-latin-600-italic.woff2'],
-  ['@fontsource/fraunces/files/fraunces-latin-ext-600-italic.woff2'],
-  ['@fontsource/fraunces/files/fraunces-vietnamese-600-italic.woff2'],
-  ['@fontsource/figtree/files/figtree-latin-400-normal.woff2'],
-  ['@fontsource/figtree/files/figtree-latin-700-normal.woff2'],
+  ['@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2'],
+  ['@fontsource/playfair-display/files/playfair-display-latin-600-italic.woff2'],
+  ['@fontsource/playfair-display/files/playfair-display-latin-ext-600-italic.woff2'],
+  ['@fontsource/playfair-display/files/playfair-display-vietnamese-600-italic.woff2'],
+  ['@fontsource/poppins/files/poppins-latin-400-normal.woff2'],
+  ['@fontsource/poppins/files/poppins-latin-600-normal.woff2'],
 ];
 
 function write(rel, data) {

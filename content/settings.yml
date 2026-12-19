@@ -61,9 +61,9 @@ yearTheme:
   image: resources/year-2026-divine-enlargement.jpg
 
 # Look of the home page banner:
-#   photo    = worship photo with a royal blue and purple panel (current)
-#   classic  = the first draft's dusk scene (deep blue, gold light)
-#   bright   = daytime sky, sun, bunting, confetti
+#   photo    = worship photo beside a warm cream panel with the logo (current)
+#   classic  = the first draft's dusk scene (deep blue, gold light; older colours)
+#   bright   = daytime sky, sun, bunting, confetti (older colours)
 homeStyle: photo
 homePhoto: home/worship-service.jpg
 homePhotoAlt: Pastor Adams Alabi-Araoye preaching as the congregation worships
