@@ -16,11 +16,11 @@ const { scene } = require('./scenes');
 function knot(cls = 'knot') {
   return html`<svg class="${cls}" viewBox="-40 -40 80 80" aria-hidden="true" focusable="false">
     <g fill="none" stroke-linecap="round">
-      <g stroke="var(--knot-edge, #7a4c00)" stroke-width="13"><rect x="-12" y="-32" width="24" height="64" rx="12"/></g>
+      <g stroke="var(--knot-edge, #6B4D0C)" stroke-width="13"><rect x="-12" y="-32" width="24" height="64" rx="12"/></g>
       <g stroke="url(#knot-gold)" stroke-width="8"><rect x="-12" y="-32" width="24" height="64" rx="12"/></g>
-      <g stroke="var(--knot-edge, #7a4c00)" stroke-width="13"><rect x="-32" y="-12" width="64" height="24" rx="12"/></g>
+      <g stroke="var(--knot-edge, #6B4D0C)" stroke-width="13"><rect x="-32" y="-12" width="64" height="24" rx="12"/></g>
       <g stroke="url(#knot-gold)" stroke-width="8"><rect x="-32" y="-12" width="64" height="24" rx="12"/></g>
-      <path d="M12 -22V-3M-12 3V22" stroke="var(--knot-edge, #7a4c00)" stroke-width="13" stroke-linecap="butt"/>
+      <path d="M12 -22V-3M-12 3V22" stroke="var(--knot-edge, #6B4D0C)" stroke-width="13" stroke-linecap="butt"/>
       <path d="M12 -23V-2M-12 2V23" stroke="url(#knot-gold)" stroke-width="8" stroke-linecap="butt"/>
     </g>
     <circle r="4" fill="var(--flame)"/>
@@ -29,14 +29,14 @@ function knot(cls = 'knot') {
 
 /** Gold gradient used by every knot on the page (defined once, in the layout). */
 const KNOT_DEFS = html`<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-  <linearGradient id="knot-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2bf"/><stop offset=".45" stop-color="#f7bd22"/><stop offset="1" stop-color="#c4820a"/></linearGradient></defs></svg>`;
+  <linearGradient id="knot-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAEBC0"/><stop offset=".45" stop-color="#D4A32C"/><stop offset="1" stop-color="#A57A14"/></linearGradient></defs></svg>`;
 
-/** Ring of coral and gold beads (Yoruba royal beadwork) drawn around the logo. */
+/** Ring of royal blue and gold beads (Yoruba royal beadwork) drawn around the logo. */
 function beads(n = 40) {
   const dots = Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2;
     const big = i % 2 === 0;
-    return `<circle cx="${(100 + Math.cos(a) * 92).toFixed(1)}" cy="${(100 + Math.sin(a) * 92).toFixed(1)}" r="${big ? 5.2 : 3.4}" fill="${big ? (i % 4 === 0 ? '#e8462e' : '#f7bd22') : '#fff5cf'}"/>`;
+    return `<circle cx="${(100 + Math.cos(a) * 92).toFixed(1)}" cy="${(100 + Math.sin(a) * 92).toFixed(1)}" r="${big ? 5.2 : 3.4}" fill="${big ? (i % 4 === 0 ? '#173B80' : '#D4A32C') : '#E9C76A'}"/>`;
   }).join('');
   return html`<svg class="beads" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${raw(dots)}</svg>`;
 }

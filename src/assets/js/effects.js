@@ -1,7 +1,7 @@
 /*
  * Light effects drawn on a <canvas> over the page-top scene.
  *
- *   motes   floating specks of golden light (home)
+ *   motes   floating specks of golden light (home, over the cream banner, so deep golds)
  *   embers  sparks rising from the vigil fire (Word & Prayer)
  *   confetti festive pieces in the church colours drifting down (bright home page)
  *
@@ -13,9 +13,9 @@
   'use strict';
 
   var PRESETS = {
-    motes: { density: 1 / 16000, max: 70, colors: ['#ffe28a', '#ffc21a', '#ffffff'], size: [1.5, 4.5], rise: [0.08, 0.3], sway: 0.35, life: [500, 900], from: 'anywhere' },
-    confetti: { density: 1 / 24000, max: 48, colors: ['#ffc21a', '#ff5a1f', '#e3127a', '#0b9150', '#16258c'], size: [5, 10], fall: [0.35, 0.9], sway: 0.8, confetti: true },
-    embers: { density: 1 / 14000, max: 80, colors: ['#ffb000', '#ff5a1f', '#ffd23f'], size: [1.2, 3.6], rise: [0.5, 1.4], sway: 0.9, life: [160, 320], from: 'fire' }
+    motes: { density: 1 / 16000, max: 70, colors: ['#D4A32C', '#E9C76A', '#B8861A'], size: [1.5, 4.5], rise: [0.08, 0.3], sway: 0.35, life: [500, 900], from: 'anywhere' },
+    confetti: { density: 1 / 24000, max: 48, colors: ['#D4A32C', '#173B80', '#2A55A8', '#F0C75E', '#0F2C66'], size: [5, 10], fall: [0.35, 0.9], sway: 0.8, confetti: true },
+    embers: { density: 1 / 14000, max: 80, colors: ['#F0C75E', '#D4A32C', '#FFE7A0'], size: [1.2, 3.6], rise: [0.5, 1.4], sway: 0.9, life: [160, 320], from: 'fire' }
   };
 
   function rand(a, b) { return a + Math.random() * (b - a); }

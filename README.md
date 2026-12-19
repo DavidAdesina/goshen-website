@@ -436,10 +436,14 @@ check that it shows no unexpected changes.
 
 ## 11. How the site is built: design, speed and security
 
-**Design.** Royal blue and violet with gold "glory" light, inspired by Yoruba royal regalia: indigo **adire** patterns,
-**aso-oke** woven strips, coral and gold beads and the Solomon's knot (ìbó). Each page opens with its own illustrated
-scene. Fonts are Fraunces (titles) and Figtree (reading), stored on the site itself.
+**Design.** "Royal light", chosen by the Pastor in December 2026: white and warm cream backgrounds, royal blue
+(#173B80) for headings, navigation and night bands, and royal gold (#D4A32C) for buttons and gold "glory" light, with
+a pale sky blue as a second background. Small gold text on white uses a deeper gold (#8A6410) so it stays readable.
+All colours live in `src/assets/css/tokens.css`. The Yoruba touches stay: **adire** patterns, **aso-oke** woven strips,
+blue and gold beads and the Solomon's knot (ìbó). Each page opens with its own illustrated scene.
+Fonts are Playfair Display (titles) and Poppins (reading), stored on the site itself.
 Three home-page banner styles can be switched in `content/settings.yml` (`homeStyle: photo`, `classic` or `bright`).
+Only `photo` (the current one) has been redrawn in the new colours; the other two still use the older ones.
 
 **Speed.** Built for phones on mobile data in Nigeria. The home page is about 170 KB before scrolling (most church
 sites are several MB). Pictures are converted to the small WebP format in three sizes and only load when scrolled

@@ -55,7 +55,7 @@ function layout({ page, path = '', title, description, root = '', body, settings
 <meta name="description" content="${description}">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#1d3bd1">
+<meta name="theme-color" content="#173B80">
 <meta name="format-detection" content="telephone=no">
 ${canonical ? html`<link rel="canonical" href="${canonical}">` : ''}
 <meta property="og:type" content="website">
@@ -66,8 +66,8 @@ ${s.siteUrl && ogImage ? html`<meta property="og:image" content="${s.siteUrl.rep
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
-<link rel="preload" href="${root}assets/fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css${assetVersion ? `?v=${assetVersion}` : ''}">
 <script src="${root}assets/site.js${assetVersion ? `?v=${assetVersion}` : ''}" defer></script>
 ${jsonLd ? raw(`<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`) : ''}

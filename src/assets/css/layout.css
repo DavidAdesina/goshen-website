@@ -22,7 +22,7 @@
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 .brand__logo img { width: 84px; height: auto; }
 .brand__name { font: 800 23px/1.05 var(--display); letter-spacing: -.01em; white-space: nowrap; color: var(--indigo); }
-.brand__name em { font-style: normal; color: #d9480f; }
+.brand__name em { font-style: normal; color: #8A6410; }
 
 .nav ul { display: flex; gap: 6px; }
 .nav a:not(.btn) { display: block; padding: 10px; border-radius: 999px; font-weight: 700; font-size: 15.5px; text-decoration: none; white-space: nowrap; }
@@ -62,7 +62,7 @@
 @keyframes menu-in { from { opacity: 0; transform: translateX(-24px); } }
 
 /* Footer */
-.footer { background-color: var(--indigo); background-image: var(--adire), var(--glory); background-size: 96px 96px, auto; color: #f1f2ff; }
+.footer { background-color: var(--indigo); background-image: var(--adire), var(--glory); background-size: 96px 96px, auto; color: #F1F5FC; }
 .logo-card { display: inline-grid; place-items: center; padding: 14px 16px; border-radius: 26px; background: var(--white); box-shadow: 0 0 0 4px var(--gold), 0 16px 36px -16px rgba(0, 0, 0, .45); }
 .logo-card img { width: 170px; height: auto; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, .8fr); gap: 32px; max-width: 1200px; margin-inline: auto; }
@@ -85,7 +85,7 @@
 .actionbar { display: none; }
 @media (max-width: 760px) {
   .actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr);
-    background: var(--white); border-top: 3px solid var(--gold); box-shadow: 0 -8px 24px -12px rgba(16, 21, 61, .45); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    background: var(--white); border-top: 3px solid var(--gold); box-shadow: 0 -8px 24px -12px rgba(15, 44, 102, .45); padding-bottom: env(safe-area-inset-bottom, 0px); }
   .actionbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; font-weight: 700; font-size: 13.5px; text-decoration: none; color: var(--indigo); }
   .actionbar .icon { width: 22px; height: 22px; }
   .actionbar__wa { background: var(--leaf); color: var(--white) !important; }

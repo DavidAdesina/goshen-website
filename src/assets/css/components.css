@@ -5,8 +5,8 @@
   font: 700 16px/1.1 var(--body); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
-.btn--gold { background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 #c98f00; }
-.btn--indigo { background: var(--indigo); color: var(--white); box-shadow: 0 4px 0 #13289a; }
+.btn--gold { background: var(--gold); color: var(--ink); box-shadow: 0 4px 0 #A57A14; }
+.btn--indigo { background: var(--indigo); color: var(--white); box-shadow: 0 4px 0 #0F2C66; }
 .btn--light { background: var(--white); color: var(--indigo); box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
 .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
 .btn--whatsapp { background: var(--leaf); color: var(--white); box-shadow: 0 4px 0 #066333; }
@@ -36,12 +36,12 @@
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } }
 
 /* Scene colours behind the title (each matches the top of its drawing) */
-.hero--about { --sky: #ff8a3d; --sky-ink: var(--ink); }
+.hero--about { --sky: #1E4A9A; --sky-ink: var(--ink); }
 .hero--programmes { --sky: var(--gold); --sky-ink: var(--ink); }
-.hero--word { --sky: #2a1fa8; }
-.hero--contact { --sky: #4932be; }
+.hero--word { --sky: #0F2C66; }
+.hero--contact { --sky: #173B80; }
 .hero--give { --sky: var(--leaf); }
-.hero--home-classic { --sky: #0d1a63; }
+.hero--home-classic { --sky: #0F2C66; }
 /* Bright home banner: dark indigo text on a sunny sky */
 .hero--home { --sky: #6fd0ff; --sky-ink: var(--indigo); }
 .hero--home::before { display: none; }
@@ -87,9 +87,9 @@
 .card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: var(--radius-lg); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .card strong { font: 800 24px/1.15 var(--display); }
 .card:hover { transform: translateY(-4px); }
-.card--prayer { background: linear-gradient(160deg, #2b5bff 0%, #4a2fd0 100%); color: var(--white); border: 1px solid rgba(255, 226, 138, .55); box-shadow: 0 14px 30px -18px rgba(20, 10, 80, .6); }
-.card--prayer:hover { box-shadow: 0 16px 40px -18px rgba(255, 90, 31, .7); border-color: var(--gold); }
-.card__tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(255, 194, 26, .2); color: #fff3c4; font-size: var(--t-small); font-weight: 700; }
+.card--prayer { background: linear-gradient(160deg, #1F4C9E 0%, #173B80 100%); color: var(--white); border: 1px solid rgba(255, 226, 138, .55); box-shadow: 0 14px 30px -18px rgba(15, 44, 102, .6); }
+.card--prayer:hover { box-shadow: 0 16px 40px -18px rgba(212, 163, 44, .7); border-color: var(--gold); }
+.card__tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(212, 163, 44, .2); color: #FFF5DE; font-size: var(--t-small); font-weight: 700; }
 .card__go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-weight: 700; color: var(--gold); }
 .card__meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: var(--t-small); opacity: .9; }
 
@@ -133,9 +133,9 @@
 .zoom { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--cloud); }
 .zoom img { width: 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
 .zoom:hover img { transform: scale(1.03); }
-.zoom__hint { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(7, 11, 51, .72); color: var(--white); }
+.zoom__hint { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(11, 34, 83, .72); color: var(--white); }
 .viewer { width: min(96vw, 900px); max-height: 94svh; padding: 0; border: 0; border-radius: var(--radius); background: var(--night); color: var(--white); overflow: auto; }
-.viewer::backdrop { background: rgba(7, 11, 51, .86); }
+.viewer::backdrop { background: rgba(11, 34, 83, .86); }
 .viewer[open] { animation: viewer-in .3s cubic-bezier(.2, .8, .2, 1); }
 @keyframes viewer-in { from { opacity: 0; transform: scale(.96); } }
 .viewer img { width: 100%; height: auto; max-height: calc(94vh - 150px); max-height: calc(94svh - 150px); object-fit: contain; }   /* tall pictures (long screenshots) leave room for the button and caption */
@@ -157,7 +157,7 @@
 /* Lists with ticks */
 .ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px 20px; margin: 16px 0; }
 .ticks li { position: relative; padding-left: 26px; }
-.ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(255, 194, 26, .3); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 163, 44, .3); }
 
 /* Share bar */
 .share { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
@@ -167,8 +167,8 @@
 /* Forms */
 label { display: block; font-weight: 700; margin: 14px 0 6px; }
 .optional { font-weight: 400; color: var(--muted); }
-input[type='text'], textarea { width: 100%; font: 400 16px/1.5 var(--body); color: var(--ink); background: var(--white); border: 2px solid #b9bfe6; border-radius: 12px; padding: 12px 14px; }
-input[type='text']:focus, textarea:focus { border-color: var(--indigo); outline: 3px solid rgba(255, 194, 26, .7); outline-offset: 1px; }
+input[type='text'], textarea { width: 100%; font: 400 16px/1.5 var(--body); color: var(--ink); background: var(--white); border: 2px solid #C9D6EE; border-radius: 12px; padding: 12px 14px; }
+input[type='text']:focus, textarea:focus { border-color: var(--indigo); outline: 3px solid rgba(212, 163, 44, .7); outline-offset: 1px; }
 textarea { resize: vertical; min-height: 140px; }
 fieldset { border: 0; padding: 0; margin: 14px 0; }
 legend { font-weight: 700; margin-bottom: 6px; }
@@ -183,18 +183,18 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .reveal-in { opacity: 1; transform: none; transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
 
 /* ── Home banner, "photo" style ──
-   Royal blue to purple panel (the purple and gold of the church's drapes) with the worship photo
+   Warm cream panel with royal blue words (the "Royal light" look), the worship photo
    on the right behind a slanted edge trimmed in aso-oke colours. */
-.hero--photo { --sky: #3a3ae0; --sky-ink: var(--white);
-  background: radial-gradient(circle at 20% 34%, rgba(255, 214, 90, .38), rgba(255, 214, 90, 0) 40%), var(--adire), var(--glory);
+.hero--photo { --sky: var(--sun); --sky-ink: var(--indigo);
+  background: radial-gradient(circle at 20% 34%, rgba(212, 163, 44, .22), rgba(212, 163, 44, 0) 40%), var(--adire-blue), var(--sun);
   background-size: auto, 96px 96px, auto; }
 .hero--photo::before { display: none; }
 .hero--photo .hero__inner { max-width: none; padding-left: clamp(24px, 7vw, 132px); }
 .hero--photo .hero__inner > * { max-width: min(520px, 36vw); }
 .hero--photo .hero__lead { max-width: min(30ch, 36vw); }
 .hero--photo .hero__title { max-width: 8ch; }
-.hero--photo .hero__title .word:nth-child(n+2) { color: var(--gold); }
-.hero--photo .hero__lead { color: #eef0ff; }
+.hero--photo .hero__title .word:nth-child(n+2) { color: var(--gold-deep); }
+.hero--photo .hero__lead { color: var(--ink); }
 .hero--photo .hero__fx { right: auto; width: 46%; }
 
 .photo-hero__media { position: absolute; top: 0; right: 0; bottom: 0; width: 57%; z-index: -2; overflow: hidden;
@@ -202,7 +202,7 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .photo-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 26% 35%; transform-origin: 30% 40%;
   animation: ken-burns 26s ease-in-out infinite alternate; }
 .photo-hero__media::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(58, 58, 224, .35) 0%, rgba(58, 58, 224, 0) 26%), linear-gradient(0deg, rgba(30, 20, 120, .22) 0%, rgba(30, 20, 120, 0) 30%); }
+  background: linear-gradient(90deg, rgba(23, 59, 128, .35) 0%, rgba(23, 59, 128, 0) 26%), linear-gradient(0deg, rgba(15, 44, 102, .22) 0%, rgba(15, 44, 102, 0) 30%); }
 .photo-hero__sweep { position: absolute; inset: 0; pointer-events: none; transform: translateX(-110%);
   background: linear-gradient(100deg, transparent 38%, rgba(255, 226, 150, .34) 50%, transparent 62%); animation: light-sweep 10s ease-in-out 2s infinite; }
 .photo-hero__edge { position: absolute; top: 0; right: 0; bottom: 0; width: 57%; z-index: -1; transform: translateX(-18px);
@@ -218,8 +218,8 @@ legend { font-weight: 700; margin-bottom: 6px; }
 
 /* The church logo as a large medallion at the top of the home banner */
 .hero__badge { position: relative; display: grid; place-items: center; width: 176px; aspect-ratio: 1; margin-bottom: 24px; border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0 64%, #fff6d6 100%);
-  box-shadow: 0 0 0 5px var(--gold), 0 0 0 12px rgba(255, 255, 255, .22), 0 20px 50px -12px rgba(255, 196, 40, .75);
+  background: radial-gradient(circle, #ffffff 0 64%, #FFF5DE 100%);
+  box-shadow: 0 0 0 5px var(--gold), 0 0 0 12px rgba(255, 255, 255, .22), 0 20px 50px -12px rgba(212, 163, 44, .75);
   animation: badge-in 1s cubic-bezier(.2, .8, .2, 1) both; }
 .hero__badge::before { content: ''; position: absolute; inset: -22px; border-radius: 50%; border: 3px dashed rgba(255, 226, 138, .85); animation: spin 48s linear infinite; }
 .hero__badge img { width: 144px; height: auto; }

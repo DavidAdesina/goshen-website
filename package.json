@@ -11,8 +11,8 @@
   "author": "Watling Web & Tech",
   "license": "UNLICENSED",
   "dependencies": {
-    "@fontsource/figtree": "^5.0.19",
-    "@fontsource/fraunces": "^5.0.21",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "gray-matter": "^4.0.3",
     "js-yaml": "^5.5.1",
     "marked": "^18.4.1",
