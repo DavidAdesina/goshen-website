@@ -129,7 +129,7 @@ ${body}
   <div class="footer__base band">
     <p>© ${new Date().getFullYear()} ${s.name}. All times are Nigerian time (WAT).</p>
     ${s.registration ? html`<p>Registered with the ${s.registration.body} as ${s.registration.type}, no. ${s.registration.number}. <a href="${root}about.html#registered">Details</a></p>` : ''}
-    <p>Website by Watling Web &amp; Tech</p>
+    <p>Website by <a class="footer__credit" href="https://watlingweb.co.uk/" target="_blank" rel="noopener">Watling Web &amp; Tech</a></p>
   </div>
   ${s.draftNotice ? html`<p class="draft-note">Draft preview for the church to review. Some details are still to be confirmed.</p>` : ''}
 </footer>

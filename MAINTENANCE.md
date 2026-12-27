@@ -235,7 +235,7 @@ Do these in order. Don't remove the old helper until the new one has published a
 | 5 | New helper | **Prove it works:** make a small content change, then `git commit`, `git push` and `npm run deploy`. Check the live site. |
 | 6 | Pastor | **GoDaddy:** invite the new helper to **Delegate Access** if they need it (only needed to change nameservers, which is rare). GoDaddy → your name → **Account Settings** → **Delegate Access** → **Invite to Access** → choose **Products & Domains**. |
 | 7 | Pastor or new helper | **Remove the old helper:** see situation D below. |
-| 8 | New helper | **Optional:** the footer says "Website by Watling Web & Tech". Leave it, or change it in `src/layout.js` and republish. |
+| 8 | New helper | **Optional:** the footer says "Website by Watling Web & Tech", and the name links to their website (watlingweb.co.uk). Leave it, or change it in `src/layout.js` and republish. |
 
 ### B. No helper for a while ("autopilot")
 

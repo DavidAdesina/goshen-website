@@ -210,6 +210,9 @@
   .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 .footer__base a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+/* Builder's credit: same white as the line around it, thin gold underline, so it never competes with the church's own links */
+.footer__base .footer__credit { color: inherit; text-decoration-color: var(--gold-soft); text-decoration-thickness: 1px; padding-block: 8px; }
+.footer__base .footer__credit:hover, .footer__base .footer__credit:focus-visible { color: var(--gold-soft); }
 
 /* Focus ring: deep gold on light grounds (base.css), pale gold on royal blue ones so it stays visible */
 .band--indigo :focus-visible, .band--night :focus-visible, .footer :focus-visible, .callout :focus-visible, .declaration :focus-visible, .bank :focus-visible,
